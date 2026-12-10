@@ -177,6 +177,8 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
 .music .gap-q { font: 800 24px system-ui, sans-serif; fill: var(--pink); }
 .music .barline { stroke: #1c1230; stroke-width: 1.5; }
 .music .barline.thick { stroke-width: 4; }
+.music .acc { font: 40px "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif; fill: currentColor; }
+.music .dyn { font: italic 700 52px Georgia, "Times New Roman", serif; fill: currentColor; }
 .music .eq { font: 700 22px system-ui, sans-serif; fill: currentColor; }
 
 /* Gestapelter Bruch */

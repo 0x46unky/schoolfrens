@@ -43,6 +43,8 @@ const SF = {
           desc: { de: 'Abstände zwischen Tönen hören und lesen', en: 'Hear and read the distance between notes' } },
         { id: 'notenwerte', icon: '🥁', title: { de: 'Notenwerte & Rhythmus', en: 'Note values & rhythm' },
           desc: { de: 'Ganze, Halbe, Viertel – Takte füllen', en: 'Whole, half, quarter – fill the bar' } },
+        { id: 'begriffe', icon: '🔊', title: { de: 'Zeichen & Begriffe', en: 'Signs & terms' },
+          desc: { de: 'Dynamik, Tempo, Artikulation, Vorzeichen', en: 'Dynamics, tempo, articulation, sharps & flats' } },
       ],
     },
   ],

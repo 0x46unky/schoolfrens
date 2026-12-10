@@ -92,13 +92,38 @@ const Music = (() => {
     return svg('svg', { viewBox: `0 0 ${width} 130`, width, height: 130, class: 'music', role: 'img' });
   }
 
-  /** Notenzeile mit Violinschlüssel und Ganzen Noten (Stufen) */
+  const ACC = { '#': '♯', b: '♭', n: '♮' };
+
+  /** Notenzeile mit Violinschlüssel und Ganzen Noten; Stufe als Zahl oder { step, acc: '#' | 'b' | 'n' } */
   function staff(steps, opts = {}) {
     const gap = opts.gap || 56;
-    const width = opts.width || Math.max(170, 90 + steps.length * gap);
+    const width = opts.width || Math.max(170, 90 + steps.length * gap + (steps.some(s => s.acc) ? 20 : 0));
     const s = frame(width);
     s.append(staffLines(width), clef(12));
-    steps.forEach((st, i) => s.append(note(90 + i * gap + (steps.length === 1 ? 10 : 0), st, 16)));
+    steps.forEach((st, i) => {
+      const step = typeof st === 'object' ? st.step : st;
+      const x = 90 + i * gap + (steps.length === 1 ? 10 : 0) + (st.acc ? 26 : 0);
+      if (st.acc) s.append(svg('text', { x: x - 30, y: y(step), 'dominant-baseline': 'central', 'text-anchor': 'middle', class: 'acc' }, document.createTextNode(ACC[st.acc])));
+      s.append(note(x, step, 16));
+    });
+    return s;
+  }
+
+  /** Kurze Melodie aus Vierteln mit Bindebogen (legato) oder Staccato-Punkten */
+  function phrase(steps, kind) {
+    const width = 90 + steps.length * 46 + 20;
+    const s = frame(width);
+    s.append(staffLines(width), clef(12));
+    const xs = steps.map((_, i) => 100 + i * 46);
+    steps.forEach((st, i) => {
+      s.append(note(xs[i], st, 4));
+      if (kind === 'staccato') s.append(svg('circle', { cx: xs[i], cy: y(st) + 13, r: 2.6, fill: 'currentColor' }));
+    });
+    if (kind === 'legato') {
+      const x1 = xs[0], x2 = xs[xs.length - 1];
+      const yb = Math.max(...steps.map(y)) + 16;
+      s.append(svg('path', { d: `M ${x1} ${yb} Q ${(x1 + x2) / 2} ${yb + 22}, ${x2} ${yb}`, fill: 'none', stroke: 'currentColor', 'stroke-width': 2.2 }));
+    }
     return s;
   }
 
@@ -181,5 +206,5 @@ const Music = (() => {
   }
   function stop() { nodes.forEach(o => { try { o.stop(); } catch (_) { /* schon aus */ } }); nodes.clear(); }
 
-  return { staff, bar, values, note, noteName, letter, midi, play, stop, LETTERS };
+  return { staff, phrase, bar, values, note, noteName, letter, midi, play, stop, LETTERS };
 })();

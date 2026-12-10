@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v8** | Musik › Zeichen & Begriffe (Kernlehrplan Erprobungsstufe): Dynamik, Tempo und Artikulation, Vorzeichen mit Notenbild | – |
 | **v7** | Mathe › Brüche (Kernlehrplan UV 5.9): Anteile erkennen, Bruchteil berechnen, das Ganze finden | – |
 | **v6** | Abgleich mit dem Kernlehrplan NRW (Gymnasium): Vokabeln um Zahlen, Monate, Uhrzeit und Tagesablauf erweitert (217 Wörter, 11 Themen); Grammatik um present progressive sowie my/your und s-genitive ergänzt; unregelmäßige Verben als Stoff ab Klasse 6 gekennzeichnet | – |
 | **v5** | Musik › Noten lesen (Violinschlüssel, mit Hilfslinien), Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören), Notenwerte & Rhythmus (erkennen, rechnen, 4/4-Takte ergänzen); Noten als SVG, Töne per WebAudio | – |

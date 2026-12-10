@@ -33,7 +33,7 @@ Farbschema wie Snekfrens.
 |---|---|
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) · ✅ Brüche (Anteile erkennen, Bruchteil, Ganzes) |
 | 💬 Englisch | ✅ Vokabeln (11 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (Klasse 6: simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does, present progressive, my/your und s-genitive) |
-| 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) |
+| 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) · ✅ Zeichen & Begriffe (Dynamik, Tempo, Artikulation, Vorzeichen) |
 
 ## Abgleich mit dem Kernlehrplan NRW, Gymnasium G9 (Stand 10.12.2026)
 Die Kernlehrpläne beschreiben Kompetenzen **bis zum Ende der Erprobungsstufe (Klasse 6)**, nicht je
@@ -77,7 +77,7 @@ Quellen:
 
 ### Phase 4 – Lücken zum Kernlehrplan schließen (nach Priorität)
 - ✅ Mathe › Brüche: Anteil, Bruchteil, Ganzes (UV 5.9)
-- ⬜ Musik › Fachbegriffe: Dynamik, Tempo, Artikulation; Vorzeichen
+- ✅ Musik › Fachbegriffe: Dynamik, Tempo, Artikulation; Vorzeichen
 - ⬜ Mathe › Umfang und Flächeninhalt von Rechteck und Quadrat (UV 5.6)
 - ⬜ Musik › Dur oder Moll hören, gerader oder ungerader Takt
 - ⬜ Mathe › Teilbarkeit und Primzahlen (UV 6.1)
