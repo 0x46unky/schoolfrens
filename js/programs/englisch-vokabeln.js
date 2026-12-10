@@ -35,7 +35,7 @@
     groupLabel: { de: 'Thema', en: 'Topic' },
     groups: [{ id: 'all', title: { de: 'Alle Themen', en: 'All topics' } }, ...TOPICS.map(t => ({ id: t.id, title: t.title }))],
     modes: [
-      { id: 'de-en', icon: '🇩🇪', points: 10,
+      { id: 'de-en', icon: '🔤', points: 10,
         title: { de: 'Deutsch → Englisch', en: 'German → English' },
         desc: { de: 'Wähle das englische Wort', en: 'Choose the English word' },
         next(ctx, group) {
