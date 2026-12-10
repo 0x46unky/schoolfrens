@@ -15,6 +15,8 @@ const SF = {
           desc: { de: 'Stellenwerte und Runden', en: 'Place value and rounding' } },
         { id: 'groessen', icon: '📏', title: { de: 'Größen umrechnen', en: 'Converting units' },
           desc: { de: 'Länge, Gewicht, Zeit, Geld', en: 'Length, weight, time, money' } },
+        { id: 'brueche', icon: '🍕', title: { de: 'Brüche', en: 'Fractions' },
+          desc: { de: 'Anteil, Bruchteil und Ganzes', en: 'Parts, fractions of amounts, the whole' } },
       ],
     },
     {

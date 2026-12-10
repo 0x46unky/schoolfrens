@@ -20,6 +20,7 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
   (Punkt vor Strich, Klammern), gemischt.
 - **Mathe › Große Zahlen**: Stellenwerte, Zahlen zusammensetzen, Runden, Vorgänger/Nachfolger.
 - **Mathe › Größen umrechnen**: Länge, Gewicht, Zeit, Geld.
+- **Mathe › Brüche**: Anteile an Kreis und Streifen erkennen, Bruchteil berechnen (³⁄₄ von 20 €), das Ganze finden.
 - **Englisch › Vokabeln**: 217 Wörter in 11 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
 - **Englisch › Unregelmäßige Verben** (Stoff ab Klasse 6): simple past wählen und schreiben, Grundform finden, past participle.
 - **Englisch › Grammatik**: to be, have got, simple present, do/does und don't/doesn't, present progressive, my/your und s-genitive.

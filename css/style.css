@@ -179,6 +179,17 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
 .music .barline.thick { stroke-width: 4; }
 .music .eq { font: 700 22px system-ui, sans-serif; fill: currentColor; }
 
+/* Gestapelter Bruch */
+.frac { display: inline-flex; flex-direction: column; align-items: center; line-height: 1.1; font-size: 1.25rem; vertical-align: middle; }
+.frac .num { border-bottom: 2px solid currentColor; padding: 0 .3em; }
+
+/* Figuren (Brüche, Flächen) */
+.shape .part { fill: var(--bg); stroke: var(--text); stroke-width: 2; }
+.shape .part.on { fill: var(--c); }
+.shape .fig { fill: rgba(77, 142, 240, .25); stroke: var(--c); stroke-width: 2.5; }
+.shape .grid { stroke: rgba(167, 123, 243, .25); stroke-width: 1; }
+.shape .lbl { font: 700 16px system-ui, sans-serif; fill: var(--text); }
+
 /* Themenauswahl über den Varianten */
 .groups { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-bottom: .4rem; }
 .groups .tabs { justify-content: center; margin: 0; }

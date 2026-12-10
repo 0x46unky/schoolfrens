@@ -30,5 +30,22 @@ const UI = {
   sample(list, count, exclude = []) {
     return UI.shuffle(list.filter(x => !exclude.includes(x))).slice(0, count);
   },
+  /** SVG-Element: svg('rect', { x: 0, y: 0 }, kind1, …); Text als String-Kind wird zum Textknoten */
+  svg(tag, attrs = {}, ...children) {
+    const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v);
+    children.flat().forEach(c => c != null && n.append(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c));
+    return n;
+  },
+  /** Bruch als Text mit hoch-/tiefgestellten Ziffern: 3/4 → ³⁄₄ */
+  frac(k, n) {
+    const sup = '⁰¹²³⁴⁵⁶⁷⁸⁹', sub = '₀₁₂₃₄₅₆₇₈₉';
+    return String(k).replace(/\d/g, d => sup[d]) + '⁄' + String(n).replace(/\d/g, d => sub[d]);
+  },
+  /** Bruch als gestapeltes Element (Zähler über Nenner) */
+  fracEl(k, n) {
+    return UI.el('span', { class: 'frac', 'aria-label': `${k}/${n}` },
+      UI.el('span', { class: 'num', text: String(k) }), UI.el('span', { class: 'den', text: String(n) }));
+  },
   isTouch: () => window.matchMedia('(pointer: coarse)').matches,
 };
