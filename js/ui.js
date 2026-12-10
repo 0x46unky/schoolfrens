@@ -16,5 +16,19 @@ const UI = {
   fmt(n, lang) { return Number(n || 0).toLocaleString(lang === 'de' ? 'de-DE' : 'en-GB'); },
   rand(min, max) { return min + Math.floor(Math.random() * (max - min + 1)); },
   pick(list) { return list[Math.floor(Math.random() * list.length)]; },
+  /** Zahl mit schmalen Leerzeichen in Dreiergruppen ab 10 000 (Schreibweise in der Schule). */
+  num(n) {
+    const s = String(n);
+    return Math.abs(n) < 10000 ? s : s.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+  },
+  shuffle(list) {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  },
+  /** count verschiedene Elemente aus list ohne exclude */
+  sample(list, count, exclude = []) {
+    return UI.shuffle(list.filter(x => !exclude.includes(x))).slice(0, count);
+  },
   isTouch: () => window.matchMedia('(pointer: coarse)').matches,
 };

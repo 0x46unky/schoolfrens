@@ -168,6 +168,31 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
   flex: 1; min-width: 0; text-align: center; font-size: 1.6rem; font-weight: 700;
   font-variant-numeric: tabular-nums; padding: .4rem;
 }
+/* Bild/Ton über der Frage, lange Fragen, Auswahl */
+.quiz-area { display: flex; flex-direction: column; align-items: center; gap: 1rem; width: 100%; }
+.quiz-visual { display: flex; flex-direction: column; align-items: center; gap: .6rem; width: 100%; }
+.quiz-visual svg { display: block; max-width: 100%; height: auto; }
+.replay { font-size: 1rem; }
+.quiz-question.long { font-size: clamp(1.4rem, 5.5vw, 2.1rem); text-align: center; line-height: 1.3; }
+.quiz-question.prompt { font-size: clamp(1.2rem, 4.5vw, 1.6rem); font-weight: 700; color: var(--text); }
+.quiz.ok .quiz-question.prompt, .quiz.bad .quiz-question.prompt { color: var(--text); }
+.quiz-answer.wide { max-width: 24rem; }
+.quiz-input.text { text-align: left; font-size: 1.3rem; }
+.choices { display: grid; gap: .6rem; width: 100%; max-width: 30rem; grid-template-columns: repeat(2, 1fr); }
+.choices.n3 { grid-template-columns: repeat(3, 1fr); }
+.choices.n4 { grid-template-columns: repeat(2, 1fr); }
+.choice {
+  position: relative; min-height: 3.2rem; padding: .6rem .8rem .6rem 2rem;
+  background: var(--key); color: var(--text); border: 2px solid var(--border); border-radius: 10px;
+  font-size: 1.15rem; font-weight: 700; cursor: pointer; text-align: center;
+}
+.choice:hover:not(:disabled) { border-color: var(--c); }
+.choice:disabled { cursor: default; opacity: .75; }
+.choice.right { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); opacity: 1; }
+.choice.wrong { background: var(--pink); color: #fff; border-color: var(--pink); opacity: 1; }
+.choice-key { position: absolute; left: .55rem; top: .35rem; font-size: .7rem; color: var(--muted); font-weight: 600; }
+.choice.right .choice-key, .choice.wrong .choice-key { color: inherit; }
+@media (pointer: coarse) { .choice-key { display: none; } .choice { padding-left: .8rem; } }
 .quiz-feedback { min-height: 1.5em; font-weight: 700; text-align: center; }
 .quiz-feedback.ok { color: var(--accent); }
 .quiz-feedback.bad { color: var(--pink); }

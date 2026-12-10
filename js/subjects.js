@@ -14,7 +14,7 @@ const SF = {
         { id: 'zahlen', icon: '🔟', title: { de: 'Große Zahlen', en: 'Large numbers' },
           desc: { de: 'Stellenwerte und Runden', en: 'Place value and rounding' } },
         { id: 'groessen', icon: '📏', title: { de: 'Größen umrechnen', en: 'Converting units' },
-          desc: { de: 'Länge, Gewicht, Zeit', en: 'Length, weight, time' } },
+          desc: { de: 'Länge, Gewicht, Zeit, Geld', en: 'Length, weight, time, money' } },
       ],
     },
     {

@@ -22,6 +22,7 @@ const I18N = {
 
     // Aufgabenrunde
     answer: 'Answer',
+    listenAgain: 'Listen again',
     check: 'Check',
     next: 'Next',
     right: 'Correct!',
@@ -84,6 +85,7 @@ const I18N = {
     createPlayer: 'Spieler anlegen',
 
     answer: 'Antwort',
+    listenAgain: 'Nochmal hören',
     check: 'Prüfen',
     next: 'Weiter',
     right: 'Richtig!',

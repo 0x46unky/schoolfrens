@@ -17,7 +17,7 @@ Farbschema wie Snekfrens.
 | Navigation | Hash-Router: `#/` → `#/mathe` → `#/mathe/einmaleins` | Zurück-Taste und Lesezeichen funktionieren, kein Server nötig |
 | Programme | Verzeichnis `js/subjects.js`; jede Übung ist eine Datei unter `js/programs/` | neue Übung = eine Datei + ein Eintrag |
 | Programm-Schnittstelle | `SF.register(fach, id, { mount(el, ctx), unmount() })` | einheitlicher Lebenszyklus; Aufräumen beim Verlassen |
-| Aufgabenrunde | Baustein `js/quiz.js` (Zahl-Antworten, Tastenfeld, Punkte, Ergebnis) | für Einmaleins, Kopfrechnen, Größen … wiederverwendbar |
+| Aufgabenrunde | Baustein `js/quiz.js`: Zahl (mit Tastenfeld), Text, Auswahlknöpfe, Bild über der Frage, Ton; Punkte, Ergebnis | für Einmaleins, Kopfrechnen, Größen … wiederverwendbar |
 | Fehlende Programme | Eingetragen, aber ohne Datei → Kachel „bald“ | zeigt schon den geplanten Umfang |
 
 ## Punkte
@@ -31,7 +31,7 @@ Farbschema wie Snekfrens.
 ## Fächer und Unterprogramme (Klasse 5)
 | Fach | Unterprogramme |
 |---|---|
-| 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ⬜ Große Zahlen (Stellenwert, Runden) · ⬜ Größen umrechnen |
+| 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) |
 | 💬 Englisch | ⬜ Vokabeln · ⬜ Unregelmäßige Verben · ⬜ Grammatik (to be, have got, simple present) |
 | 🎵 Musik | ⬜ Noten lesen · ⬜ Intervalle hören · ⬜ Notenwerte & Rhythmus |
 
@@ -50,7 +50,7 @@ Farbschema wie Snekfrens.
 
 ### Phase 3 – Weitere Übungen
 - ✅ Mathe › Kopfrechnen
-- ⬜ Mathe › Größen umrechnen, Große Zahlen
+- ✅ Mathe › Größen umrechnen, Große Zahlen
 - ⬜ Englisch › Vokabeln (Baustein für Text-Antworten bzw. Auswahl), Unregelmäßige Verben
 - ⬜ Musik › Noten lesen (Notenzeile per SVG), Töne per WebAudio, Intervalle
 

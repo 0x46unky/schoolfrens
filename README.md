@@ -18,6 +18,8 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
   10 Aufgaben je Runde, Bildschirm-Tastenfeld für Handy und Tablet.
 - **Mathe › Kopfrechnen**: Plus/Minus bis 1000, Mal/Geteilt, Zehner & Hunderter, Rechenregeln
   (Punkt vor Strich, Klammern), gemischt.
+- **Mathe › Große Zahlen**: Stellenwerte, Zahlen zusammensetzen, Runden, Vorgänger/Nachfolger.
+- **Mathe › Größen umrechnen**: Länge, Gewicht, Zeit, Geld.
 - Weitere Übungen sind in Arbeit (siehe Plan).
 
 ## Datenschutz
