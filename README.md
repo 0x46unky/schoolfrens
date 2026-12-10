@@ -1,6 +1,6 @@
 # Schoolfrens
 
-Lernprogramme für die 5. Klasse (ausgerichtet am Kernlehrplan NRW, Gymnasium G9) im Browser: Mathe, Englisch und Musik, jeweils mit mehreren kleinen
+Lernprogramme für die 5. Klasse (ausgerichtet am Kernlehrplan NRW, Gymnasium G9) im Browser: Mathe, Englisch, Musik, Biologie und Religion, jeweils mit mehreren kleinen
 Übungen. Jede richtige Antwort bringt Punkte, die sich je Fach immer weiter sammeln. Deutsch/Englisch,
 gemeinsame Bestenliste, Spieler-Code wie bei Ratne, Blockfrens, Snekfrens, Curvefrens und Spacefrens.
 
@@ -31,6 +31,8 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
 - **Musik › Notenwerte & Rhythmus**: Notenwerte erkennen und umrechnen, 4/4-Takte ergänzen.
 - **Musik › Dur, Moll & Takt**: Dur oder Moll hören, Konsonanz oder Dissonanz, gerader oder ungerader Takt, Taktart im Notenbild.
 - **Musik › Zeichen & Begriffe**: Dynamik (pp bis ff, crescendo), Tempo und Artikulation (ritardando, accelerando, legato, staccato), Vorzeichen (fis, es, b …).
+- **Biologie › Wirbeltiere**: Wirbeltierklassen zuordnen, Merkmale (Atmung, Haut, Eier, gleichwarm/wechselwarm), Nutztiere und ihre Wildformen, Gebisse, Angepasstheit von Säugetieren und Vögeln.
+- **Religion › Bibel**: Altes oder Neues Testament, Aufbau und Entstehung, Textsorten, Bibelstellen lesen (Mk 4,30), Personen der Bibel. Für katholischen und evangelischen Unterricht.
 
 Ideen für weitere Übungen: siehe Plan.
 

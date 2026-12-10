@@ -1,6 +1,6 @@
 # Schoolfrens – Plan
 
-Lernprogramme für die **5. Klasse** im Browser. Ein Hauptmenü mit Fächern, in jedem Fach mehrere
+Lernprogramme für die **5. Klasse** (Gymnasium NRW, G9) im Browser: Mathe, Englisch, Musik, Biologie, Religion. Ein Hauptmenü mit Fächern, in jedem Fach mehrere
 Unterprogramme (Übungen). Jede richtige Antwort bringt Punkte; die Punkte sammeln sich je Fach immer
 weiter an. Bauweise wie bei den anderen „frens“-Apps: statische Seite (GitHub Pages), reines JavaScript
 ohne Build und ohne Fremdbibliotheken, Supabase (nur über RPC-Funktionen), Deutsch/Englisch,
@@ -34,6 +34,8 @@ Farbschema wie Snekfrens.
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) · ✅ Brüche (Anteile erkennen, Bruchteil, Ganzes) · ✅ Umfang & Fläche (Rechteck, Quadrat, rückwärts, L-Form, Flächeneinheiten) · ✅ Teiler & Primzahlen (Klasse 6) |
 | 💬 Englisch | ✅ Vokabeln (11 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (Klasse 6: simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does, present progressive, my/your und s-genitive) |
 | 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) · ✅ Zeichen & Begriffe (Dynamik, Tempo, Artikulation, Vorzeichen) · ✅ Dur, Moll & Takt (Dur/Moll, Konsonanz/Dissonanz, Takt hören, Taktart erkennen) |
+| 🌱 Biologie | ⬜ Lebewesen & Zelle (Kennzeichen des Lebendigen, Tier- und Pflanzenzelle, Mikroskop, Zelle–Gewebe–Organ) · ✅ Wirbeltiere (Wirbeltierklassen, Merkmale, Nutztiere und ihre Wildformen, Angepasstheit) · ⬜ Pflanzen (Pflanzenorgane, Blütenteile, Bestäubung, Fotosynthese als Wortgleichung, Ausbreitung, Keimung) · ⬜ Ernährung & Verdauung (Nährstoffe, Nährstoffnachweise, Verdauungsorgane und ihre Aufgaben) · ⬜ Atmung, Blut & Bewegung (Klasse 6: Atemweg, Blutbestandteile, Herz und Kreislauf, Skelett, Gelenke, Gegenspielerprinzip) |
+| 🕊️ Religion | ✅ Bibel (Altes/Neues Testament, Aufbau, Bibelstellen lesen, biblische Personen) · ⬜ Jesus und seine Zeit (Stationen, Orte, Gruppen wie Pharisäer, Zöllner, Römer; Messias) · ⬜ Feste & Kirchenjahr (Reihenfolge und Bedeutung christlicher Feste; jüdische und muslimische Feste) · ⬜ Judentum, Christentum, Islam (Synagoge, Kirche, Moschee; Heilige Schriften, Symbole, Rituale, Abraham) · ⬜ Kirche & Konfessionen (Klasse 6: Kirchenraum, katholisch/evangelisch, Pfingsten, Paulus, Ökumene) |
 
 ## Abgleich mit dem Kernlehrplan NRW, Gymnasium G9 (Stand 10.12.2026)
 Die Kernlehrpläne beschreiben Kompetenzen **bis zum Ende der Erprobungsstufe (Klasse 6)**, nicht je
@@ -47,12 +49,28 @@ Quellen:
 - [Kernlehrplan Englisch Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_e_klp_3417_2019_06_23.pdf), Abschnitt 2.2
 - [Schulinternes Curriculum Englisch, Irmgardis-Gymnasium Köln (Access)](https://schule.erzbistum-koeln.de/export/sites/schule/irmgardis-gymnasium-koeln/.content/.galleries/Fachbereiche/Englisch/Englisch_Homepageversion_G9_2_9_22.pdf)
 - [Kernlehrplan Musik Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_mu_klp_3406_2019_06_23_0.pdf), Abschnitt 2.2
+- [Kernlehrplan Biologie Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_bi_klp_-3413_2019_06_23.pdf), erste Stufe (Inhaltsfelder 1–3)
+- [Beispiel schulinterner Lehrplan Biologie (2020)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_bi_silp_2020_01_31-1.pdf), UV 5.1–6.4
+- [Kernlehrplan Katholische Religionslehre Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_kr_klp_3403_2019_06_23_1.pdf), Abschnitt 2.2
+- [Kernlehrplan Evangelische Religionslehre Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_er_klp_3414_2019_06_23.pdf), Abschnitt 2.2
 
 | Fach | Passt | Eher Klasse 6 | Fehlt noch (Klasse 5/6) |
 |---|---|---|---|
 | Mathe | Große Zahlen (UV 5.2: Stellenwerttafel, Runden), Größen (UV 5.2/5.3: Länge, Geld, Masse, Zeit), Kopfrechnen und Rechengesetze/„Vorfahrtsregeln“ (UV 5.3/5.4) | Quadratzahlen/Potenzen (UV 6.1); Kommazahlen erst „angebahnt“ (UV 6.4) | Brüche: Anteil, Bruchteil, Ganzes (UV 5.9); Umfang und Flächeninhalt (UV 5.6); Daten, Strichlisten, Diagramme (UV 5.1); Teilbarkeit, Primzahlen (UV 6.1) |
 | Englisch | Vokabelthemen (Familie, Schule, Essen, Haus, Hobbys, Sport); to be, simple present | simple past, unregelmäßige Verben, present perfect (Klasse 6 in Access) | present progressive, possessive determiners, s-genitive (Klasse 5); Wochentage, Monate, Uhrzeit, Zahlen, Tagesablauf |
 | Musik | Stammtöne im Violinschlüssel, Tondauern, Tonwiederholung/Tonschritt/Tonsprung, Intervalle der Stammtöne, Takt | – | Vorzeichen; Dynamik (pp–ff, crescendo), Tempo (ritardando, accelerando), Artikulation (legato, staccato); gerader/ungerader Takt, Auftakt; Dur/Moll, Pentatonik; Konsonanz/Dissonanz; Instrumente |
+
+### Biologie und Religion (neu)
+| Fach | Klasse 5 | Klasse 6 | Bewusst nicht in der App |
+|---|---|---|---|
+| Biologie | Kennzeichen des Lebendigen, Zelle, Mikroskop (UV 5.1); Wirbeltierklassen und Angepasstheit (UV 5.2); Nutztiere, Züchtung (UV 5.3); Pflanzenorgane, Fotosynthese, Keimung (UV 5.4); Blüte, Bestäubung, Ausbreitung (UV 5.5); Nährstoffe und Verdauung (UV 5.6) | Atmung und Blutkreislauf (UV 6.1); Skelett, Muskeln, Gelenke (UV 6.2) | Sexualerziehung (Inhaltsfeld 3) – gehört in den Unterricht, nicht in ein Punktespiel; Experimente, Mikroskopieren, Bewerten |
+| Religion | Bibel als Buch, Aufbau, Personen wie Abraham und Sara (IF 5); Weihnachten/Ostern, Kirchenjahr (IF 4/7); Jesus in seiner Zeit (IF 3) | Anfänge der Kirche, Paulus, Gemeinde, Konfessionen (IF 4); Judentum, Christentum, Islam: Gotteshäuser, Rituale, Feste, Abraham (IF 6) | Eigene Glaubensfragen, Gebet, Urteilskompetenz – dafür gibt es keine richtige oder falsche Antwort |
+
+Ein gemeinsames Fach **Religion** für katholisch und evangelisch: Beide Kernlehrpläne haben in der
+Erprobungsstufe fast dieselben Wissensinhalte (Bibel, Jesus, Kirche, Feste, Judentum/Islam). Wo sich die
+Konfessionen unterscheiden (z. B. Zahl der biblischen Bücher, Sakramente, Firmung/Konfirmation, Namen
+wie Ijob/Hiob), wird das in der Aufgabe genannt oder die Frage weggelassen. Bibelstellen werden in der
+gemeinsamen Schreibweise der Einheitsübersetzung und der Lutherbibel (Loccumer Richtlinien) abgefragt.
 
 „have got“ nennt der Kernlehrplan nicht ausdrücklich; ob es geübt wird, hängt vom Lehrwerk ab.
 
@@ -82,7 +100,13 @@ Quellen:
 - ✅ Musik › Dur oder Moll hören, Konsonanz/Dissonanz, gerader oder ungerader Takt, Taktart erkennen
 - ✅ Mathe › Teilbarkeit und Primzahlen (UV 6.1)
 
-### Phase 5 – Ideen
+### Phase 5 – Biologie und Religion
+- ✅ Biologie › Wirbeltiere
+- ✅ Religion › Bibel
+- ⬜ Biologie › Lebewesen & Zelle, Pflanzen, Ernährung & Verdauung, Atmung, Blut & Bewegung
+- ⬜ Religion › Feste & Kirchenjahr, Judentum, Christentum, Islam, Jesus und seine Zeit, Kirche & Konfessionen
+
+### Phase 6 – Ideen
 - ⬜ Fehler einer Runde gezielt wiederholen („Fehler üben“)
 - ⬜ Mehr Vokabelthemen bzw. Listen passend zum Schulbuch
 - ⬜ Musik: Bassschlüssel, Vorzeichen, Rhythmus nachklopfen

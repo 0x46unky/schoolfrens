@@ -13,6 +13,8 @@
   --c-mathe: #4d8ef0;
   --c-englisch: #e8577e;
   --c-musik: #f4b942;
+  --c-biologie: #7bd389;
+  --c-religion: #a77bf3;
 }
 
 * { box-sizing: border-box; }
@@ -140,6 +142,8 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
 .c-mathe { --c: var(--c-mathe); }
 .c-englisch { --c: var(--c-englisch); }
 .c-musik { --c: var(--c-musik); }
+.c-biologie { --c: var(--c-biologie); }
+.c-religion { --c: var(--c-religion); }
 
 /* ---------- Programmbereich ---------- */
 .program {
@@ -290,3 +294,8 @@ dialog h2 { margin: 0 0 1rem; color: var(--accent); }
   .tiles { grid-template-columns: 1fr; }
   .tile { min-height: 0; }
 }
+
+/* Begriff oder Name groß über der Frage (Biologie, Religion) */
+.term { font-size: clamp(1.7rem, 7vw, 2.4rem); font-weight: 800; text-align: center; line-height: 1.25;
+  color: var(--c, var(--text)); padding: .2em .4em; max-width: 34rem; margin: 0 auto; overflow-wrap: anywhere; }
+.term.small { font-size: clamp(1.1rem, 4.4vw, 1.4rem); font-weight: 600; color: var(--text); }

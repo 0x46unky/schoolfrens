@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v13** | Neue Fächer Biologie und Religion: Wirbeltiere, Bibel | – |
 | **v12** | Spieler aus Blockfrens3D und Tankfrens werden übernommen | – |
 | **v11** | Mathe › Teiler & Primzahlen (Kernlehrplan UV 6.1, Klasse 6): Teilbarkeitsregeln, Teiler, Primzahlen, Primfaktorzerlegung | – |
 | **v10** | Musik › Dur, Moll & Takt (Kernlehrplan Erprobungsstufe): Dur/Moll und Konsonanz/Dissonanz hören, gerader/ungerader Takt, Taktart erkennen | – |
