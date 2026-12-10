@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v14** | Passwortabfrage für neue Spieler (schwache Hürde, nur wer den Link und das Passwort kennt) | – |
 | **v13** | Neue Fächer Biologie und Religion: Wirbeltiere, Bibel | – |
 | **v12** | Spieler aus Blockfrens3D und Tankfrens werden übernommen | – |
 | **v11** | Mathe › Teiler & Primzahlen (Kernlehrplan UV 6.1, Klasse 6): Teilbarkeitsregeln, Teiler, Primzahlen, Primfaktorzerlegung | – |

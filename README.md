@@ -41,3 +41,11 @@ Für Spieler werden nur Name und Übungsergebnisse (Punkte je Fach) gespeichert 
 Gäste üben nur im Browser. Kein Tracking, keine Werbung, keine externen Schriften.
 
 Plan und nächste Schritte: [PLAN.md](PLAN.md).
+
+## Zugangssperre
+`index.html` lädt im `<head>` die Datei `gate.js`. Neue Besucher landen auf `gate.html` und müssen das
+Passwort eingeben, danach geht es zur aufgerufenen Seite weiter. Die Freischaltung bleibt im Browser
+gespeichert (`school.gate`). Wer Schoolfrens schon benutzt hat (`school.player`, auch als Gast), wird
+ohne Abfrage durchgelassen. Im Code steht nur der SHA-256-Wert des Passworts. Das ist bewusst nur eine
+schwache Hürde und kein echter Schutz. Für ein neues Passwort `TOKEN` in `gate.js` und `gate.html`
+ersetzen.
