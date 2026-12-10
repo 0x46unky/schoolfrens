@@ -13,6 +13,7 @@
   --c-mathe: #4d8ef0;
   --c-englisch: #e8577e;
   --c-musik: #f4b942;
+  --c-deutsch: #f08a4b;
   --c-biologie: #7bd389;
   --c-religion: #a77bf3;
 }
@@ -142,6 +143,7 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
 .c-mathe { --c: var(--c-mathe); }
 .c-englisch { --c: var(--c-englisch); }
 .c-musik { --c: var(--c-musik); }
+.c-deutsch { --c: var(--c-deutsch); }
 .c-biologie { --c: var(--c-biologie); }
 .c-religion { --c: var(--c-religion); }
 
@@ -314,3 +316,8 @@ dialog h2 { margin: 0 0 1rem; color: var(--accent); }
 .save-status.offline { color: #f4b942; }
 .save-status.rejected { color: #ff8a8a; }
 .player-btn .pending { margin-left: .4em; font-size: .8em; color: #f4b942; }
+
+/* Deutsch: markiertes Wort bzw. Satzteil in einem Satz */
+.term mark { background: rgba(240, 138, 75, .22); color: var(--c-deutsch); border-bottom: 3px solid var(--c-deutsch);
+  border-radius: 4px; padding: 0 .15em; }
+.term.verse { font-style: italic; white-space: pre-line; line-height: 1.5; }

@@ -1,6 +1,6 @@
 # Schoolfrens
 
-Lernprogramme für die 5. Klasse (ausgerichtet am Kernlehrplan NRW, Gymnasium G9) im Browser: Mathe, Englisch, Musik, Biologie und Religion, jeweils mit mehreren kleinen
+Lernprogramme für die 5. Klasse (ausgerichtet am Kernlehrplan NRW, Gymnasium G9) im Browser: Mathe, Deutsch, Englisch, Musik, Biologie und Religion, jeweils mit mehreren kleinen
 Übungen. Jede richtige Antwort bringt Punkte, die sich je Fach immer weiter sammeln. Deutsch/Englisch,
 gemeinsame Bestenliste, Spieler-Code wie bei Ratne, Blockfrens, Snekfrens, Curvefrens und Spacefrens.
 
@@ -23,6 +23,11 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
 - **Mathe › Umfang & Fläche**: Umfang und Flächeninhalt von Rechteck und Quadrat, fehlende Seiten, zusammengesetzte Figuren, Flächeneinheiten (mm² bis ha).
 - **Mathe › Teiler & Primzahlen** (Stoff ab Klasse 6): Teilbarkeitsregeln, Teiler, Primzahlen, Primfaktorzerlegung.
 - **Mathe › Brüche**: Anteile an Kreis und Streifen erkennen, Bruchteil berechnen (³⁄₄ von 20 €), das Ganze finden.
+- **Deutsch › Wortarten & Wörter**: Wortart eines markierten Wortes, Steigerung, Zusammensetzung und Ableitung, Wortfamilie und Wortfeld.
+- **Deutsch › Zeitformen**: Zeitform erkennen, Sätze umformen, starke Verben und „hat“ oder „ist“.
+- **Deutsch › Satzglieder & Fälle**: Subjekt, Prädikat, Objekte, Adverbiale; Nominativ bis Akkusativ; Satzarten, Satzreihe und Satzgefüge.
+- **Deutsch › Rechtschreibung & Komma**: das oder dass, s/ss/ß, Komma bei Aufzählung und Nebensatz, wörtliche Rede.
+- **Deutsch › Märchen, Fabel & Gedicht**: Merkmale, Reimschema, Vergleich/Personifikation/Metapher, Textfunktionen.
 - **Englisch › Vokabeln**: 217 Wörter in 11 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
 - **Englisch › Unregelmäßige Verben** (Stoff ab Klasse 6): simple past wählen und schreiben, Grundform finden, past participle.
 - **Englisch › Grammatik**: to be, have got, simple present, do/does und don't/doesn't, present progressive, my/your und s-genitive.

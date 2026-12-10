@@ -24,6 +24,23 @@ const SF = {
       ],
     },
     {
+      id: 'deutsch', icon: '📝',
+      title: { de: 'Deutsch', en: 'German' },
+      desc: { de: 'Grammatik, Rechtschreibung und Texte', en: 'Grammar, spelling and texts' },
+      programs: [
+        { id: 'wortarten', icon: '🏷️', title: { de: 'Wortarten & Wörter', en: 'Word classes & words' },
+          desc: { de: 'Nomen, Verb, Adjektiv …, Steigerung, Wortbildung', en: 'Nouns, verbs, adjectives …, comparison, word formation' } },
+        { id: 'zeitformen', icon: '⏰', title: { de: 'Zeitformen', en: 'Tenses' },
+          desc: { de: 'Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur', en: 'Present, simple past, perfect, past perfect, future' } },
+        { id: 'satz', icon: '🧱', title: { de: 'Satzglieder & Fälle', en: 'Parts of a sentence & cases' },
+          desc: { de: 'Subjekt, Prädikat, Objekte, vier Fälle, Satzarten', en: 'Subject, predicate, objects, four cases, sentence types' } },
+        { id: 'rechtschreibung', icon: '✍️', title: { de: 'Rechtschreibung & Komma', en: 'Spelling & commas' },
+          desc: { de: 'das oder dass, s/ss/ß, Kommas, wörtliche Rede', en: '“das” or “dass”, s/ss/ß, commas, direct speech' } },
+        { id: 'texte', icon: '📚', title: { de: 'Märchen, Fabel & Gedicht', en: 'Fairy tales, fables & poems' },
+          desc: { de: 'Merkmale, Reimschema, sprachliche Bilder, Textfunktionen', en: 'Features, rhyme schemes, figures of speech, text functions' } },
+      ],
+    },
+    {
       id: 'englisch', icon: '💬',
       title: { de: 'Englisch', en: 'English' },
       desc: { de: 'Vokabeln, Verben und mehr', en: 'Vocabulary, verbs and more' },

@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v17** | Neues Fach Deutsch: fünf Übungen nach Kernlehrplan, Regeln und Formen mit Quellen geprüft | – |
 | **v16** | Runden werden wieder zuverlässig gesendet; Ergebnisseite zeigt, ob die Runde gespeichert wurde | – |
 | **v15** | Biologie und Religion vollständig, alle Aussagen mit Quellen geprüft | – |
 | **v14** | Passwortabfrage für neue Spieler (schwache Hürde, nur wer den Link und das Passwort kennt) | – |

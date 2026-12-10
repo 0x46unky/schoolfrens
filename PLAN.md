@@ -1,6 +1,6 @@
 # Schoolfrens – Plan
 
-Lernprogramme für die **5. Klasse** (Gymnasium NRW, G9) im Browser: Mathe, Englisch, Musik, Biologie, Religion. Ein Hauptmenü mit Fächern, in jedem Fach mehrere
+Lernprogramme für die **5. Klasse** (Gymnasium NRW, G9) im Browser: Mathe, Deutsch, Englisch, Musik, Biologie, Religion. Ein Hauptmenü mit Fächern, in jedem Fach mehrere
 Unterprogramme (Übungen). Jede richtige Antwort bringt Punkte; die Punkte sammeln sich je Fach immer
 weiter an. Bauweise wie bei den anderen „frens“-Apps: statische Seite (GitHub Pages), reines JavaScript
 ohne Build und ohne Fremdbibliotheken, Supabase (nur über RPC-Funktionen), Deutsch/Englisch,
@@ -32,6 +32,7 @@ Farbschema wie Snekfrens.
 | Fach | Unterprogramme |
 |---|---|
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) · ✅ Brüche (Anteile erkennen, Bruchteil, Ganzes) · ✅ Umfang & Fläche (Rechteck, Quadrat, rückwärts, L-Form, Flächeneinheiten) · ✅ Teiler & Primzahlen (Klasse 6) |
+| 📝 Deutsch | ✅ Wortarten & Wörter (Wortarten erkennen, Steigerung, Zusammensetzung/Ableitung, Wortfamilie/Wortfeld) · ✅ Zeitformen (erkennen, umformen, starke Verben, haben/sein) · ✅ Satzglieder & Fälle (Subjekt, Prädikat, Objekte, Adverbiale; vier Fälle; Satzarten, Satzreihe/Satzgefüge) · ✅ Rechtschreibung & Komma (das/dass, s/ss/ß, Komma, wörtliche Rede) · ✅ Märchen, Fabel & Gedicht (Merkmale, Reimschema, sprachliche Bilder, Textfunktionen) |
 | 💬 Englisch | ✅ Vokabeln (11 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (Klasse 6: simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does, present progressive, my/your und s-genitive) |
 | 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) · ✅ Zeichen & Begriffe (Dynamik, Tempo, Artikulation, Vorzeichen) · ✅ Dur, Moll & Takt (Dur/Moll, Konsonanz/Dissonanz, Takt hören, Taktart erkennen) |
 | 🌱 Biologie | ✅ Lebewesen & Zelle (Kennzeichen des Lebendigen, Tier- und Pflanzenzelle, Mikroskop, Zelle–Gewebe–Organ) · ✅ Wirbeltiere (Wirbeltierklassen, Merkmale, Nutztiere und ihre Wildformen, Angepasstheit) · ✅ Pflanzen (Pflanzenorgane, Blütenteile, Bestäubung, Fotosynthese als Wortgleichung, Ausbreitung, Keimung) · ✅ Ernährung & Verdauung (Nährstoffe, Nährstoffnachweise, Verdauungsorgane und ihre Aufgaben) · ✅ Atmung, Blut & Bewegung (Klasse 6: Atemweg, Blutbestandteile, Herz und Kreislauf, Skelett, Gelenke, Gegenspielerprinzip) |
@@ -46,6 +47,8 @@ Lehrwerk „Access“ (Englisch).
 Quellen:
 - [Kernlehrplan Mathematik Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_klp_3401_2019_06_23_0.pdf), Abschnitt 2.3
 - [Beispiel schulinterner Lehrplan Mathematik (2020)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_silp_2020_01_31.docx), UV 5.1–6.10
+- [Kernlehrplan Deutsch Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_d_klp_3409_2019_06_23.pdf), Abschnitt 2.2, Inhaltsfelder 1 und 2
+- [Beispiel schulinterner Lehrplan Deutsch (2020)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_d_silp_2020_01_31.pdf)
 - [Kernlehrplan Englisch Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_e_klp_3417_2019_06_23.pdf), Abschnitt 2.2
 - [Schulinternes Curriculum Englisch, Irmgardis-Gymnasium Köln (Access)](https://schule.erzbistum-koeln.de/export/sites/schule/irmgardis-gymnasium-koeln/.content/.galleries/Fachbereiche/Englisch/Englisch_Homepageversion_G9_2_9_22.pdf)
 - [Kernlehrplan Musik Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_mu_klp_3406_2019_06_23_0.pdf), Abschnitt 2.2
@@ -117,7 +120,12 @@ zwischen den Konfessionen werden beschrieben, nicht bewertet.
 - ✅ Religion › Feste & Kirchenjahr, Judentum, Christentum, Islam, Jesus und seine Zeit, Kirche & Konfessionen
 - ✅ Alle Aussagen in Biologie und Religion mit öffentlichen Quellen abgeglichen (siehe unten)
 
-### Phase 6 – Ideen
+### Phase 6 – Deutsch ✅
+- ✅ Fünf Übungen nach Kernlehrplan Deutsch (Erprobungsstufe): Wortebene, Satzebene, Orthografie, Texte
+- ✅ Regeln und Formen geprüft mit Wikipedia und duden.de; nicht vollständig belegte Formen (lesen, sehen, klein, schnell, lang) herausgenommen; Beispielsätze und Gedichtstrophen sind eigene Texte
+- Bewusst nicht als Quiz: Erzählen, Schreiben, Gespräche, Medien (Inhaltsfelder 3 und 4) – dafür gibt es keine eindeutig richtige Antwort
+
+### Phase 7 – Ideen
 - ⬜ Fehler einer Runde gezielt wiederholen („Fehler üben“)
 - ⬜ Mehr Vokabelthemen bzw. Listen passend zum Schulbuch
 - ⬜ Musik: Bassschlüssel, Vorzeichen, Rhythmus nachklopfen
