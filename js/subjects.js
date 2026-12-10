@@ -47,6 +47,8 @@ const SF = {
           desc: { de: 'Ganze, Halbe, Viertel – Takte füllen', en: 'Whole, half, quarter – fill the bar' } },
         { id: 'begriffe', icon: '🔊', title: { de: 'Zeichen & Begriffe', en: 'Signs & terms' },
           desc: { de: 'Dynamik, Tempo, Artikulation, Vorzeichen', en: 'Dynamics, tempo, articulation, sharps & flats' } },
+        { id: 'hoeren', icon: '😊', title: { de: 'Dur, Moll & Takt', en: 'Major, minor & metre' },
+          desc: { de: 'Dur/Moll, Konsonanz/Dissonanz, Taktarten', en: 'Major/minor, consonance/dissonance, metre' } },
       ],
     },
   ],

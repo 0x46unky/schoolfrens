@@ -28,6 +28,7 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
 - **Musik › Noten lesen**: Notennamen im Violinschlüssel, auch mit Hilfslinien; die Note erklingt nach der Antwort.
 - **Musik › Intervalle**: höher oder tiefer, Schritt oder Sprung, Intervalle im Notenbild lesen und hören.
 - **Musik › Notenwerte & Rhythmus**: Notenwerte erkennen und umrechnen, 4/4-Takte ergänzen.
+- **Musik › Dur, Moll & Takt**: Dur oder Moll hören, Konsonanz oder Dissonanz, gerader oder ungerader Takt, Taktart im Notenbild.
 - **Musik › Zeichen & Begriffe**: Dynamik (pp bis ff, crescendo), Tempo und Artikulation (ritardando, accelerando, legato, staccato), Vorzeichen (fis, es, b …).
 
 Ideen für weitere Übungen: siehe Plan.

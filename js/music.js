@@ -177,17 +177,17 @@ const Music = (() => {
     return ac;
   }
 
-  /** Spielt Töne: [[stufeOderMidi, startSek, dauerSek]], midi: true → Werte sind MIDI-Nummern */
+  /** Spielt Töne: [[stufeOderMidi, startSek, dauerSek, lautstärke?]], midi: true → Werte sind MIDI-Nummern */
   function play(notes, opts = {}) {
     let a;
     try { a = ctx(); } catch (_) { return; }
     const t0 = a.currentTime + 0.05;
-    for (const [p, start, dur] of notes) {
+    for (const [p, start, dur, vol = 0.25] of notes) {
       const m = opts.midi ? p : midi(p);
       const f = 440 * 2 ** ((m - 69) / 12);
       const gain = a.createGain();
       gain.gain.setValueAtTime(0.0001, t0 + start);
-      gain.gain.exponentialRampToValueAtTime(0.25, t0 + start + 0.015);
+      gain.gain.exponentialRampToValueAtTime(vol, t0 + start + 0.015);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
       gain.connect(a.destination);
       for (const [type, level] of [['triangle', 1], ['sine', 0.5]]) {
