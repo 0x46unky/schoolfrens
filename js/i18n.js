@@ -31,9 +31,10 @@ const I18N = {
     practiseThese: 'Worth practising again:',
     again: 'Play again',
     chooseOther: 'Choose another',
-    chooseMode: 'Choose what to practise – {n} tasks per round. Quick correct answers (under 5 s) earn ⚡ +5.',
+    chooseMode: 'Choose what to practise – {n} tasks per round.',
+    speedHint: 'Quick correct answers (under {s} s) earn ⚡ +{b}.',
     perTask: '{p} pts per task',
-    perTaskMixed: '10–20 pts per task',
+    perTaskRange: '{a}–{b} pts per task',
     bestRound: 'best {c}/{n}',
 
     // Spieler (wie die anderen frens-Apps)
@@ -92,9 +93,10 @@ const I18N = {
     practiseThese: 'Diese übst du am besten nochmal:',
     again: 'Nochmal',
     chooseOther: 'Andere Übung',
-    chooseMode: 'Wähle, was du üben möchtest – {n} Aufgaben pro Runde. Schnelle richtige Antworten (unter 5 s) bringen ⚡ +5.',
+    chooseMode: 'Wähle, was du üben möchtest – {n} Aufgaben pro Runde.',
+    speedHint: 'Schnelle richtige Antworten (unter {s} s) bringen ⚡ +{b}.',
     perTask: '{p} P. pro Aufgabe',
-    perTaskMixed: '10–20 P. pro Aufgabe',
+    perTaskRange: '{a}–{b} P. pro Aufgabe',
     bestRound: 'bestes {c}/{n}',
 
     player: 'Spieler', guest: 'Gast',

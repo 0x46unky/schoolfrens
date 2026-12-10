@@ -16,6 +16,8 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
 ## Übungen
 - **Mathe › Einmaleins**: kleines und großes Einmaleins, Geteilt-Aufgaben, Quadratzahlen bis 20², gemischt.
   10 Aufgaben je Runde, Bildschirm-Tastenfeld für Handy und Tablet.
+- **Mathe › Kopfrechnen**: Plus/Minus bis 1000, Mal/Geteilt, Zehner & Hunderter, Rechenregeln
+  (Punkt vor Strich, Klammern), gemischt.
 - Weitere Übungen sind in Arbeit (siehe Plan).
 
 ## Datenschutz

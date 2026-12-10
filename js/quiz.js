@@ -142,4 +142,66 @@ const Quiz = {
       },
     };
   },
+
+  // Übung mit Auswahl von Varianten (Kacheln) und Aufgabenrunden – registriert sich selbst.
+  //
+  // Quiz.register('mathe', 'kopfrechnen', {
+  //   round: 10, speedBonus: { ms: 8000, points: 5 },
+  //   modes: [{ id, icon, title: {de, en}, desc: {de, en}, points, next() → { text, answer, key, points? } }],
+  // });
+  // Eine Variante mit mix: true zieht ihre Aufgaben aus allen anderen Varianten.
+  register(subjectId, programId, cfg) {
+    const { el, pick } = UI;
+    const round = cfg.round || 10;
+    const normal = cfg.modes.filter(m => !m.mix);
+    const pts = normal.map(m => m.points);
+    let quiz = null;
+
+    const stop = () => { if (quiz) { quiz.destroy(); quiz = null; } };
+    const nextTask = mode => {
+      const m = mode.mix ? pick(normal) : mode;
+      return { points: m.points, ...m.next() };
+    };
+
+    function showMenu(root, ctx) {
+      stop();
+      const best = ctx.store.get('best', {});
+      const sb = cfg.speedBonus;
+      root.replaceChildren(
+        el('p', { class: 'muted center', text: ctx.t('chooseMode', { n: round })
+          + (sb ? ' ' + ctx.t('speedHint', { s: sb.ms / 1000, b: sb.points }) : '') }),
+        el('div', { class: 'tiles small' }, cfg.modes.map(m => el('button', {
+          type: 'button', class: `tile c-${subjectId}`, onclick: () => start(root, ctx, m),
+        },
+          el('span', { class: 'tile-icon', 'aria-hidden': 'true', text: m.icon }),
+          el('span', { class: 'tile-title', text: ctx.L(m.title) }),
+          el('span', { class: 'tile-desc', text: ctx.L(m.desc) }),
+          el('span', { class: 'tile-meta' },
+            m.mix ? ctx.t('perTaskRange', { a: Math.min(...pts), b: Math.max(...pts) }) : ctx.t('perTask', { p: m.points }),
+            best[m.id] ? ` · ${ctx.t('bestRound', { c: best[m.id], n: round })}` : ''),
+        ))),
+      );
+    }
+
+    function start(root, ctx, mode) {
+      stop();
+      quiz = Quiz.run(root, ctx, {
+        total: round,
+        speedBonus: cfg.speedBonus,
+        next: () => nextTask(mode),
+        onEnd: r => {
+          const best = ctx.store.get('best', {});
+          if (r.correct > (best[mode.id] || 0)) { best[mode.id] = r.correct; ctx.store.set('best', best); }
+          return ctx.reportRound(r);
+        },
+        onAgain: () => start(root, ctx, mode),
+        onMenu: () => showMenu(root, ctx),
+      });
+    }
+
+    SF.register(subjectId, programId, {
+      mount(root, ctx) { showMenu(root, ctx); },
+      unmount() { stop(); },
+    });
+  },
 };

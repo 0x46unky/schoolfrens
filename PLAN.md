@@ -21,8 +21,9 @@ Farbschema wie Snekfrens.
 | Fehlende Programme | Eingetragen, aber ohne Datei → Kachel „bald“ | zeigt schon den geplanten Umfang |
 
 ## Punkte
-- Jede richtige Antwort bringt die Punkte der Aufgabe, schnelle Antworten (unter 5 s) ⚡ +5.
+- Jede richtige Antwort bringt die Punkte der Aufgabe, schnelle Antworten ⚡ +5 (Zeitgrenze je Übung).
 - Einmaleins: klein 10, geteilt 12, Quadratzahlen 15, groß 20 Punkte je Aufgabe. 10 Aufgaben je Runde.
+- Kopfrechnen: Plus/Minus 10, Mal/Geteilt 15, Zehner & Hunderter 15, Rechenregeln 20; Tempo-Bonus unter 8 s.
 - Server-Prüfung (Plausibilität): höchstens 30 Punkte je richtiger Aufgabe, mindestens 0,5 s je Aufgabe,
   höchstens 50 Aufgaben je Runde, höchstens eine Runde alle 5 Sekunden je Spieler.
 - Offline oder zu schnell: Runden warten in einer Warteschlange (`school.pending`) und werden nachgereicht.
@@ -30,7 +31,7 @@ Farbschema wie Snekfrens.
 ## Fächer und Unterprogramme (Klasse 5)
 | Fach | Unterprogramme |
 |---|---|
-| 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ⬜ Kopfrechnen · ⬜ Große Zahlen (Stellenwert, Runden) · ⬜ Größen umrechnen |
+| 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ⬜ Große Zahlen (Stellenwert, Runden) · ⬜ Größen umrechnen |
 | 💬 Englisch | ⬜ Vokabeln · ⬜ Unregelmäßige Verben · ⬜ Grammatik (to be, have got, simple present) |
 | 🎵 Musik | ⬜ Noten lesen · ⬜ Intervalle hören · ⬜ Notenwerte & Rhythmus |
 
@@ -43,12 +44,13 @@ Farbschema wie Snekfrens.
 - ✅ Spieler-Dialog wie die anderen frens-Apps, Punkte je Fach in der Kopfzeile, Bestenliste je Fach/gesamt
 - ✅ Baustein Aufgabenrunde (Tastenfeld für Touch, Rückmeldung, Sterne, Fehlerliste)
 - ✅ Mathe › Einmaleins
-- ⬜ `supabase/schema.sql` in Supabase ausführen
+- ✅ `supabase/schema.sql` in Supabase ausgeführt
 - ⬜ Spieler anlegen, Punkte und Bestenliste im Browser testen
 - ⬜ GitHub Pages aktivieren und auf Handy/Tablet prüfen
 
 ### Phase 3 – Weitere Übungen
-- ⬜ Mathe › Kopfrechnen, Größen umrechnen, Große Zahlen
+- ✅ Mathe › Kopfrechnen
+- ⬜ Mathe › Größen umrechnen, Große Zahlen
 - ⬜ Englisch › Vokabeln (Baustein für Text-Antworten bzw. Auswahl), Unregelmäßige Verben
 - ⬜ Musik › Noten lesen (Notenzeile per SVG), Töne per WebAudio, Intervalle
 
@@ -85,5 +87,6 @@ supabase/schema.sql        Tabelle und Funktionen
      unmount() { /* Timer stoppen, Töne beenden */ },
    });
    ```
-   Für Zahl-Antworten einfach `Quiz.run(el, ctx, { … })` nutzen (siehe `mathe-einmaleins.js`).
+   Für Übungen mit Zahl-Antworten und Varianten reicht `Quiz.register(fach, id, { round, speedBonus, modes })`
+   (siehe `mathe-kopfrechnen.js`); für eigene Abläufe `Quiz.run(el, ctx, { … })` oder `SF.register` direkt.
 3. Die Datei in `index.html` vor `js/app.js` einbinden.

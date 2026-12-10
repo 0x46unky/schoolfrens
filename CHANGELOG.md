@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v2** | Mathe › Kopfrechnen: Plus/Minus bis 1000, Mal/Geteilt, Zehner & Hunderter, Rechenregeln (Punkt vor Strich, Klammern), gemischt | – |
 | **v1** | Hauptmenü mit Mathe, Englisch, Musik; Fach-Seiten; Spieler-Code wie die anderen frens-Apps; Punkte je Fach und Bestenliste; Mathe › Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) | `schema.sql` (Grundlage) |
 
 ## Neue Version veröffentlichen
