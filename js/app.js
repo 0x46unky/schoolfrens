@@ -1,5 +1,5 @@
 (() => {
-  const APP_VERSION = 8; // bei jeder Veröffentlichung erhöhen (auch ?v= in index.html)
+  const APP_VERSION = 9; // bei jeder Veröffentlichung erhöhen (auch ?v= in index.html)
 
   const $ = id => document.getElementById(id);
   const { el } = UI;

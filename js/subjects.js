@@ -17,6 +17,8 @@ const SF = {
           desc: { de: 'Länge, Gewicht, Zeit, Geld', en: 'Length, weight, time, money' } },
         { id: 'brueche', icon: '🍕', title: { de: 'Brüche', en: 'Fractions' },
           desc: { de: 'Anteil, Bruchteil und Ganzes', en: 'Parts, fractions of amounts, the whole' } },
+        { id: 'flaeche', icon: '🟩', title: { de: 'Umfang & Fläche', en: 'Perimeter & area' },
+          desc: { de: 'Rechteck, Quadrat, zusammengesetzte Figuren', en: 'Rectangles, squares, composite shapes' } },
       ],
     },
     {

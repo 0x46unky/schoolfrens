@@ -20,6 +20,7 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
   (Punkt vor Strich, Klammern), gemischt.
 - **Mathe › Große Zahlen**: Stellenwerte, Zahlen zusammensetzen, Runden, Vorgänger/Nachfolger.
 - **Mathe › Größen umrechnen**: Länge, Gewicht, Zeit, Geld.
+- **Mathe › Umfang & Fläche**: Umfang und Flächeninhalt von Rechteck und Quadrat, fehlende Seiten, zusammengesetzte Figuren, Flächeneinheiten (mm² bis ha).
 - **Mathe › Brüche**: Anteile an Kreis und Streifen erkennen, Bruchteil berechnen (³⁄₄ von 20 €), das Ganze finden.
 - **Englisch › Vokabeln**: 217 Wörter in 11 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
 - **Englisch › Unregelmäßige Verben** (Stoff ab Klasse 6): simple past wählen und schreiben, Grundform finden, past participle.
