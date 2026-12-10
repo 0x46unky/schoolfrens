@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v4** | Englisch › Vokabeln (162 Wörter in 9 Themen; Auswahl in beide Richtungen, Hören mit Sprachausgabe, Schreiben), Unregelmäßige Verben (simple past, Grundform, past participle), Grammatik (to be, have got, simple present, do/does) | – |
 | **v3** | Mathe › Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) und Größen umrechnen (Länge, Gewicht, Zeit, Geld); Aufgabenrunde kann jetzt auch Auswahl, Texteingabe, Bilder und Töne | – |
 | **v2** | Mathe › Kopfrechnen: Plus/Minus bis 1000, Mal/Geteilt, Zehner & Hunderter, Rechenregeln (Punkt vor Strich, Klammern), gemischt | – |
 | **v1** | Hauptmenü mit Mathe, Englisch, Musik; Fach-Seiten; Spieler-Code wie die anderen frens-Apps; Punkte je Fach und Bestenliste; Mathe › Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) | `schema.sql` (Grundlage) |

@@ -127,7 +127,7 @@ const Quiz = {
       visual.classList.toggle('hidden', !visual.childNodes.length);
 
       question.textContent = questionText(task, false);
-      question.classList.toggle('long', question.textContent.length > 16);
+      question.classList.toggle('long', Math.max(question.textContent.length, questionText(task, true).length) > 16);
       question.classList.toggle('prompt', !!task.prompt);
 
       if (task.choices) buildChoices();
@@ -244,27 +244,41 @@ const Quiz = {
   //   modes: [{ id, icon, title: {de, en}, desc: {de, en}, points, speedMs?, next(ctx) → task }],
   // });
   // Eine Variante mit mix: true zieht ihre Aufgaben aus allen anderen Varianten.
+  // Optional groups: [{ id, title: {de, en} }] → Auswahl (z. B. Thema) über den Kacheln; next(ctx, groupId).
+  // Optional available: () => bool je Variante (z. B. nur mit Sprachausgabe); unmount: () => void beim Verlassen.
   register(subjectId, programId, cfg) {
     const { el, pick } = UI;
     const round = cfg.round || 10;
-    const normal = cfg.modes.filter(m => !m.mix);
-    const pts = normal.map(m => m.points);
+    const modes = () => cfg.modes.filter(m => !m.available || m.available());
+    const normal = () => modes().filter(m => !m.mix);
     let quiz = null;
+    let group = null;
 
     const stop = () => { if (quiz) { quiz.destroy(); quiz = null; } };
     const nextTask = (mode, ctx) => {
-      const m = mode.mix ? pick(normal) : mode;
-      return { points: m.points, speedMs: m.speedMs, ...m.next(ctx) };
+      const m = mode.mix ? pick(normal()) : mode;
+      return { points: m.points, speedMs: m.speedMs, ...m.next(ctx, group) };
     };
 
     function showMenu(root, ctx) {
       stop();
       const best = ctx.store.get('best', {});
       const sb = cfg.speedBonus;
-      root.replaceChildren(
+      const pts = normal().map(m => m.points);
+      if (cfg.groups) {
+        group = ctx.store.get('group', cfg.groups[0].id);
+        if (!cfg.groups.some(g => g.id === group)) group = cfg.groups[0].id;
+      }
+      root.replaceChildren(el('div', { class: 'quiz-menu' },
+        cfg.groups ? el('div', { class: 'groups' },
+          el('span', { class: 'muted small', text: ctx.L(cfg.groupLabel) || '' }),
+          el('div', { class: 'tabs' }, cfg.groups.map(g => el('button', {
+            type: 'button', class: g.id === group ? 'active' : null, text: ctx.L(g.title),
+            onclick: () => { ctx.store.set('group', g.id); showMenu(root, ctx); },
+          })))) : null,
         el('p', { class: 'muted center', text: ctx.t('chooseMode', { n: round })
           + (sb ? ' ' + ctx.t('speedHint', { s: sb.ms / 1000, b: sb.points }) : '') }),
-        el('div', { class: 'tiles small' }, cfg.modes.map(m => el('button', {
+        el('div', { class: 'tiles small' }, modes().map(m => el('button', {
           type: 'button', class: `tile c-${subjectId}`, onclick: () => start(root, ctx, m),
         },
           el('span', { class: 'tile-icon', 'aria-hidden': 'true', text: m.icon }),
@@ -274,7 +288,7 @@ const Quiz = {
             m.mix ? ctx.t('perTaskRange', { a: Math.min(...pts), b: Math.max(...pts) }) : ctx.t('perTask', { p: m.points }),
             best[m.id] ? ` · ${ctx.t('bestRound', { c: best[m.id], n: round })}` : ''),
         ))),
-      );
+      ));
     }
 
     function start(root, ctx, mode) {
@@ -295,7 +309,7 @@ const Quiz = {
 
     SF.register(subjectId, programId, {
       mount(root, ctx) { showMenu(root, ctx); },
-      unmount() { stop(); },
+      unmount() { stop(); if (cfg.unmount) cfg.unmount(); },
     });
   },
 };

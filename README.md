@@ -20,6 +20,9 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
   (Punkt vor Strich, Klammern), gemischt.
 - **Mathe › Große Zahlen**: Stellenwerte, Zahlen zusammensetzen, Runden, Vorgänger/Nachfolger.
 - **Mathe › Größen umrechnen**: Länge, Gewicht, Zeit, Geld.
+- **Englisch › Vokabeln**: 162 Wörter in 9 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
+- **Englisch › Unregelmäßige Verben**: simple past wählen und schreiben, Grundform finden, past participle.
+- **Englisch › Grammatik**: to be, have got, simple present, do/does und don't/doesn't.
 - Weitere Übungen sind in Arbeit (siehe Plan).
 
 ## Datenschutz

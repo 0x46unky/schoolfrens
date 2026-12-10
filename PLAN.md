@@ -32,7 +32,7 @@ Farbschema wie Snekfrens.
 | Fach | Unterprogramme |
 |---|---|
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) |
-| 💬 Englisch | ⬜ Vokabeln · ⬜ Unregelmäßige Verben · ⬜ Grammatik (to be, have got, simple present) |
+| 💬 Englisch | ✅ Vokabeln (9 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does) |
 | 🎵 Musik | ⬜ Noten lesen · ⬜ Intervalle hören · ⬜ Notenwerte & Rhythmus |
 
 ## Phasen
@@ -51,7 +51,7 @@ Farbschema wie Snekfrens.
 ### Phase 3 – Weitere Übungen
 - ✅ Mathe › Kopfrechnen
 - ✅ Mathe › Größen umrechnen, Große Zahlen
-- ⬜ Englisch › Vokabeln (Baustein für Text-Antworten bzw. Auswahl), Unregelmäßige Verben
+- ✅ Englisch › Vokabeln, Unregelmäßige Verben, Grammatik
 - ⬜ Musik › Noten lesen (Notenzeile per SVG), Töne per WebAudio, Intervalle
 
 ## Offene Fragen
@@ -69,7 +69,9 @@ js/store.js                localStorage-Hilfen (Präfix school.)
 js/online.js               Spieler + Punkte (Supabase RPC), Warteschlange
 js/subjects.js             Verzeichnis: Fächer und Übungen, SF.register
 js/router.js               Hash-Router
-js/quiz.js                 Baustein Aufgabenrunde
+js/quiz.js                 Baustein Aufgabenrunde und Quiz.register (Varianten, Themen)
+js/speech.js               Englische Sprachausgabe (Sprachsynthese des Browsers)
+js/data/*.js               Wortlisten u. a.
 js/programs/*.js           Eine Übung je Datei
 js/app.js                  Start, Ansichten, Punkte, Spieler, Bestenliste
 supabase/schema.sql        Tabelle und Funktionen
