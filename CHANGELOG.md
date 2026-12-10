@@ -1,0 +1,15 @@
+# Änderungen
+
+Kennung jeder Version: **vN**. Sie steht unten auf der Seite („Schoolfrens vN“), als Git-Tag
+und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
+
+| Version | Neu | SQL-Update |
+|---|---|---|
+| **v1** | Hauptmenü mit Mathe, Englisch, Musik; Fach-Seiten; Spieler-Code wie die anderen frens-Apps; Punkte je Fach und Bestenliste; Mathe › Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) | `schema.sql` (Grundlage) |
+
+## Neue Version veröffentlichen
+1. `APP_VERSION` in `js/app.js` und alle `?v=` in `index.html` auf die neue Nummer setzen.
+2. Braucht die Version Änderungen an der Datenbank: `supabase/vN_beschreibung.sql` anlegen,
+   denselben Inhalt an `supabase/schema.sql` anhängen und **zuerst in Supabase ausführen**.
+   (Neue Übungen oder Fächer brauchen kein SQL.)
+3. Diese Tabelle ergänzen, committen, Git-Tag setzen (`git tag -a vN -m vN`) und hochladen (`git push --follow-tags`).

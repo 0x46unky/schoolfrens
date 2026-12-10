@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schoolfrens</title>
+  <link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#/">Schoolfrens</a>
+    <div id="points" class="points" aria-label="Points"></div>
+    <div class="actions">
+      <button type="button" id="btn-player" class="player-btn" data-i18n-title="player" title="Player">👤 <span id="player-name">Guest</span></button>
+      <button type="button" id="btn-board" class="icon-btn" data-i18n-title="leaderboard" title="Leaderboard">🏆</button>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="de">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <nav id="crumbs" class="crumbs" aria-label="Breadcrumb"></nav>
+    <div class="view-head">
+      <button type="button" id="btn-back" class="secondary back hidden">← <span data-i18n="back">Back</span></button>
+      <h1 id="view-title" class="view-title"></h1>
+    </div>
+    <p id="view-sub" class="muted view-sub"></p>
+    <section id="view" class="view"></section>
+  </main>
+
+  <!-- Spieler -->
+  <dialog id="dlg-player">
+    <form method="dialog" class="dlg-close"><button class="icon-btn" aria-label="Close">✕</button></form>
+    <h2 data-i18n="player">Player</h2>
+
+    <section id="player-current" class="hidden">
+      <p><span data-i18n="loggedInAs">Playing as</span> <strong id="player-current-name"></strong></p>
+      <label class="field">
+        <span data-i18n="playerCode">Player code</span>
+        <span class="row-input">
+          <input id="player-code" readonly>
+          <button type="button" id="btn-copy-code" class="secondary" data-i18n="copy">Copy</button>
+        </span>
+        <small data-i18n="playerCodeHint"></small>
+      </label>
+      <button type="button" id="btn-logout" class="secondary" data-i18n="logout">Sign out</button>
+      <hr>
+    </section>
+
+    <form id="form-register" class="field">
+      <span data-i18n="newPlayer">New player</span>
+      <span class="row-input">
+        <input id="input-name" maxlength="20" autocomplete="nickname" data-i18n-placeholder="namePlaceholder">
+        <button type="submit" class="primary" data-i18n="create">Create</button>
+      </span>
+    </form>
+
+    <form id="form-login" class="field">
+      <span data-i18n="haveCode">Already have a player code?</span>
+      <span class="row-input">
+        <input id="input-code" autocomplete="off" spellcheck="false" data-i18n-placeholder="codePlaceholder">
+        <button type="submit" class="secondary" data-i18n="login">Sign in</button>
+      </span>
+    </form>
+
+    <p id="player-error" class="error" role="alert"></p>
+    <p class="privacy" data-i18n="privacy"></p>
+    <form method="dialog"><button class="link" data-i18n="playAsGuest">Play as guest</button></form>
+  </dialog>
+
+  <!-- Bestenliste -->
+  <dialog id="dlg-board">
+    <form method="dialog" class="dlg-close"><button class="icon-btn" aria-label="Close">✕</button></form>
+    <h2 data-i18n="leaderboard">Leaderboard</h2>
+    <div id="board-tabs" class="tabs" role="tablist"></div>
+    <table class="board-table">
+      <thead id="board-head"></thead>
+      <tbody id="board-body"></tbody>
+    </table>
+    <p id="board-status" class="muted"></p>
+  </dialog>
+
+  <p id="footer" class="footer">Schoolfrens</p>
+
+  <script src="js/config.js?v=1"></script>
+  <script src="js/i18n.js?v=1"></script>
+  <script src="js/ui.js?v=1"></script>
+  <script src="js/store.js?v=1"></script>
+  <script src="js/online.js?v=1"></script>
+  <script src="js/subjects.js?v=1"></script>
+  <script src="js/router.js?v=1"></script>
+  <script src="js/quiz.js?v=1"></script>
+  <!-- Unterprogramme: je eine Datei, vor app.js einbinden -->
+  <script src="js/programs/mathe-einmaleins.js?v=1"></script>
+  <script src="js/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+// Verzeichnis der Fächer und Unterprogramme.
+// Ein Programm ohne registrierte Datei erscheint als Kachel „bald“.
+const SF = {
+  subjects: [
+    {
+      id: 'mathe', icon: '🔢',
+      title: { de: 'Mathe', en: 'Maths' },
+      desc: { de: 'Kopfrechnen, Einmaleins, Größen und mehr', en: 'Mental maths, times tables, units and more' },
+      programs: [
+        { id: 'kopfrechnen', icon: '🧮', title: { de: 'Kopfrechnen', en: 'Mental maths' },
+          desc: { de: 'Plus, minus, mal und geteilt', en: 'Add, subtract, multiply, divide' } },
+        { id: 'einmaleins', icon: '✖️', title: { de: 'Einmaleins', en: 'Times tables' },
+          desc: { de: 'Klein, groß, geteilt und Quadratzahlen', en: 'Small, large, division and squares' } },
+        { id: 'zahlen', icon: '🔟', title: { de: 'Große Zahlen', en: 'Large numbers' },
+          desc: { de: 'Stellenwerte und Runden', en: 'Place value and rounding' } },
+        { id: 'groessen', icon: '📏', title: { de: 'Größen umrechnen', en: 'Converting units' },
+          desc: { de: 'Länge, Gewicht, Zeit', en: 'Length, weight, time' } },
+      ],
+    },
+    {
+      id: 'englisch', icon: '💬',
+      title: { de: 'Englisch', en: 'English' },
+      desc: { de: 'Vokabeln, Verben und mehr', en: 'Vocabulary, verbs and more' },
+      programs: [
+        { id: 'vokabeln', icon: '📖', title: { de: 'Vokabeln', en: 'Vocabulary' },
+          desc: { de: 'Wörter lernen und abfragen', en: 'Learn and test words' } },
+        { id: 'verben', icon: '🔁', title: { de: 'Unregelmäßige Verben', en: 'Irregular verbs' },
+          desc: { de: 'go – went – gone', en: 'go – went – gone' } },
+        { id: 'grammatik', icon: '✏️', title: { de: 'Grammatik', en: 'Grammar' },
+          desc: { de: 'to be, have got, simple present', en: 'to be, have got, simple present' } },
+      ],
+    },
+    {
+      id: 'musik', icon: '🎵',
+      title: { de: 'Musik', en: 'Music' },
+      desc: { de: 'Noten, Intervalle und Rhythmus', en: 'Notes, intervals and rhythm' },
+      programs: [
+        { id: 'noten', icon: '🎼', title: { de: 'Noten lesen', en: 'Reading notes' },
+          desc: { de: 'Noten im Violinschlüssel benennen', en: 'Name notes in the treble clef' } },
+        { id: 'intervalle', icon: '👂', title: { de: 'Intervalle hören', en: 'Hearing intervals' },
+          desc: { de: 'Abstände zwischen zwei Tönen erkennen', en: 'Recognise the distance between two notes' } },
+        { id: 'notenwerte', icon: '🥁', title: { de: 'Notenwerte & Rhythmus', en: 'Note values & rhythm' },
+          desc: { de: 'Ganze, Halbe, Viertel – Takte füllen', en: 'Whole, half, quarter – fill the bar' } },
+      ],
+    },
+  ],
+
+  // Registrierte Programme: 'fach/id' → { mount(el, ctx), unmount() }
+  modules: {},
+
+  register(subjectId, programId, module) {
+    if (!this.program(subjectId, programId)) {
+      console.warn(`SF.register: ${subjectId}/${programId} fehlt in subjects.js`);
+    }
+    this.modules[`${subjectId}/${programId}`] = module;
+  },
+
+  subject(id) { return this.subjects.find(s => s.id === id) || null; },
+  program(subjectId, programId) {
+    const s = this.subject(subjectId);
+    return (s && s.programs.find(p => p.id === programId)) || null;
+  },
+  module(subjectId, programId) { return this.modules[`${subjectId}/${programId}`] || null; },
+};

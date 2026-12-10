@@ -1,0 +1,89 @@
+# Schoolfrens – Plan
+
+Lernprogramme für die **5. Klasse** im Browser. Ein Hauptmenü mit Fächern, in jedem Fach mehrere
+Unterprogramme (Übungen). Jede richtige Antwort bringt Punkte; die Punkte sammeln sich je Fach immer
+weiter an. Bauweise wie bei den anderen „frens“-Apps: statische Seite (GitHub Pages), reines JavaScript
+ohne Build und ohne Fremdbibliotheken, Supabase (nur über RPC-Funktionen), Deutsch/Englisch,
+Farbschema wie Snekfrens.
+
+## Entscheidungen
+| Thema | Entscheidung | Grund |
+|---|---|---|
+| Hosting | GitHub Pages, keine Abhängigkeiten | wie die anderen frens-Apps |
+| Spieler | Dieselbe `players`-Tabelle und derselbe Spieler-Dialog wie Ratne/Snekfrens/Spacefrens; Spieler wird aus `fren.player`, `snek.player`, `space.player` … übernommen | ein Konto für alle Apps |
+| Punkte | Tabelle `school_rounds` (eine Zeile je Runde), Punkte je Fach = Summe; Zugriff nur über Funktionen | Punkte wachsen immer weiter; Bestenliste je Fach und gesamt |
+| Neue Übungen und SQL | Fach und Übung sind freie Kennungen (`^[a-z0-9-]+$`) | neue Übungen brauchen **kein** neues SQL |
+| Gäste | Punkte nur lokal (`localStorage`), keine Bestenliste | wie bei den Spielen |
+| Navigation | Hash-Router: `#/` → `#/mathe` → `#/mathe/einmaleins` | Zurück-Taste und Lesezeichen funktionieren, kein Server nötig |
+| Programme | Verzeichnis `js/subjects.js`; jede Übung ist eine Datei unter `js/programs/` | neue Übung = eine Datei + ein Eintrag |
+| Programm-Schnittstelle | `SF.register(fach, id, { mount(el, ctx), unmount() })` | einheitlicher Lebenszyklus; Aufräumen beim Verlassen |
+| Aufgabenrunde | Baustein `js/quiz.js` (Zahl-Antworten, Tastenfeld, Punkte, Ergebnis) | für Einmaleins, Kopfrechnen, Größen … wiederverwendbar |
+| Fehlende Programme | Eingetragen, aber ohne Datei → Kachel „bald“ | zeigt schon den geplanten Umfang |
+
+## Punkte
+- Jede richtige Antwort bringt die Punkte der Aufgabe, schnelle Antworten (unter 5 s) ⚡ +5.
+- Einmaleins: klein 10, geteilt 12, Quadratzahlen 15, groß 20 Punkte je Aufgabe. 10 Aufgaben je Runde.
+- Server-Prüfung (Plausibilität): höchstens 30 Punkte je richtiger Aufgabe, mindestens 0,5 s je Aufgabe,
+  höchstens 50 Aufgaben je Runde, höchstens eine Runde alle 5 Sekunden je Spieler.
+- Offline oder zu schnell: Runden warten in einer Warteschlange (`school.pending`) und werden nachgereicht.
+
+## Fächer und Unterprogramme (Klasse 5)
+| Fach | Unterprogramme |
+|---|---|
+| 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ⬜ Kopfrechnen · ⬜ Große Zahlen (Stellenwert, Runden) · ⬜ Größen umrechnen |
+| 💬 Englisch | ⬜ Vokabeln · ⬜ Unregelmäßige Verben · ⬜ Grammatik (to be, have got, simple present) |
+| 🎵 Musik | ⬜ Noten lesen · ⬜ Intervalle hören · ⬜ Notenwerte & Rhythmus |
+
+## Phasen
+### Phase 1 – Gerüst ✅
+- ✅ Hauptmenü, Fach-Seiten, Programm-Ansicht, Pfadleiste, Zurück-Knopf
+- ✅ Programm-Schnittstelle, Platzhalter für fehlende Programme, DE/EN
+
+### Phase 2 – Spieler, Punkte, erste Übung ✅ (lokal getestet)
+- ✅ Spieler-Dialog wie die anderen frens-Apps, Punkte je Fach in der Kopfzeile, Bestenliste je Fach/gesamt
+- ✅ Baustein Aufgabenrunde (Tastenfeld für Touch, Rückmeldung, Sterne, Fehlerliste)
+- ✅ Mathe › Einmaleins
+- ⬜ `supabase/schema.sql` in Supabase ausführen
+- ⬜ Spieler anlegen, Punkte und Bestenliste im Browser testen
+- ⬜ GitHub Pages aktivieren und auf Handy/Tablet prüfen
+
+### Phase 3 – Weitere Übungen
+- ⬜ Mathe › Kopfrechnen, Größen umrechnen, Große Zahlen
+- ⬜ Englisch › Vokabeln (Baustein für Text-Antworten bzw. Auswahl), Unregelmäßige Verben
+- ⬜ Musik › Noten lesen (Notenzeile per SVG), Töne per WebAudio, Intervalle
+
+## Offene Fragen
+- Vokabellisten passend zu einem bestimmten Schulbuch (z. B. Lehrwerk der Schule)?
+- Eigene Vokabellisten eingeben können?
+
+## Dateien
+```
+index.html                 Oberfläche (Kopfzeile, Ansicht, Dialoge Spieler/Bestenliste)
+css/style.css              Gestaltung
+js/config.js               Supabase-Projekt und öffentlicher Schlüssel (wie die anderen frens-Apps)
+js/i18n.js                 Texte der Oberfläche DE/EN
+js/ui.js                   DOM-Hilfen (el, fmt, rand, pick)
+js/store.js                localStorage-Hilfen (Präfix school.)
+js/online.js               Spieler + Punkte (Supabase RPC), Warteschlange
+js/subjects.js             Verzeichnis: Fächer und Übungen, SF.register
+js/router.js               Hash-Router
+js/quiz.js                 Baustein Aufgabenrunde
+js/programs/*.js           Eine Übung je Datei
+js/app.js                  Start, Ansichten, Punkte, Spieler, Bestenliste
+supabase/schema.sql        Tabelle und Funktionen
+```
+
+## Neue Übung anlegen
+1. In `js/subjects.js` beim Fach einen Eintrag `{ id, icon, title: {de, en}, desc: {de, en} }` ergänzen.
+2. `js/programs/<fach>-<id>.js` anlegen:
+   ```js
+   SF.register('mathe', 'kopfrechnen', {
+     mount(el, ctx) {
+       // ctx.lang, ctx.t, ctx.L, ctx.store (eigener Speicherbereich), ctx.back()
+       // nach jeder Runde: ctx.reportRound({ correct, total, points, durationMs }) → Element für die Ergebnisseite
+     },
+     unmount() { /* Timer stoppen, Töne beenden */ },
+   });
+   ```
+   Für Zahl-Antworten einfach `Quiz.run(el, ctx, { … })` nutzen (siehe `mathe-einmaleins.js`).
+3. Die Datei in `index.html` vor `js/app.js` einbinden.

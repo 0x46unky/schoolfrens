@@ -1,0 +1,25 @@
+# Schoolfrens
+
+Lernprogramme für die 5. Klasse im Browser: Mathe, Englisch und Musik, jeweils mit mehreren kleinen
+Übungen. Jede richtige Antwort bringt Punkte, die sich je Fach immer weiter sammeln. Deutsch/Englisch,
+gemeinsame Bestenliste, Spieler-Code wie bei Ratne, Blockfrens, Snekfrens, Curvefrens und Spacefrens.
+
+## Lokal starten
+Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
+(direkt per `file://` funktioniert die Bestenliste nicht zuverlässig).
+
+## Einrichtung
+1. `supabase/schema.sql` einmal im Supabase-Dashboard (SQL Editor) ausführen –
+   im selben Projekt wie die anderen frens-Apps (nutzt die Tabelle `players` und `register_player`).
+2. GitHub Pages für den Branch `main` (Ordner `/`) aktivieren.
+
+## Übungen
+- **Mathe › Einmaleins**: kleines und großes Einmaleins, Geteilt-Aufgaben, Quadratzahlen bis 20², gemischt.
+  10 Aufgaben je Runde, Bildschirm-Tastenfeld für Handy und Tablet.
+- Weitere Übungen sind in Arbeit (siehe Plan).
+
+## Datenschutz
+Für Spieler werden nur Name und Übungsergebnisse (Punkte je Fach) gespeichert (Supabase, Frankfurt).
+Gäste üben nur im Browser. Kein Tracking, keine Werbung, keine externen Schriften.
+
+Plan und nächste Schritte: [PLAN.md](PLAN.md).
