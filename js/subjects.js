@@ -19,6 +19,8 @@ const SF = {
           desc: { de: 'Anteil, Bruchteil und Ganzes', en: 'Parts, fractions of amounts, the whole' } },
         { id: 'flaeche', icon: '🟩', title: { de: 'Umfang & Fläche', en: 'Perimeter & area' },
           desc: { de: 'Rechteck, Quadrat, zusammengesetzte Figuren', en: 'Rectangles, squares, composite shapes' } },
+        { id: 'teiler', icon: '💎', title: { de: 'Teiler & Primzahlen', en: 'Divisors & primes' },
+          desc: { de: 'Teilbarkeitsregeln, Primzahlen, Primfaktoren (Stoff ab Klasse 6)', en: 'Divisibility, primes, prime factors (from year 6)' } },
       ],
     },
     {
