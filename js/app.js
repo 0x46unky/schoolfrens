@@ -1,5 +1,5 @@
 (() => {
-  const APP_VERSION = 15; // bei jeder Veröffentlichung erhöhen (auch ?v= in index.html)
+  const APP_VERSION = 16; // bei jeder Veröffentlichung erhöhen (auch ?v= in index.html)
 
   const $ = id => document.getElementById(id);
   const { el } = UI;
@@ -58,15 +58,35 @@
   /** Von Programmen nach jeder Runde aufgerufen. Liefert ein Element für die Ergebnisseite. */
   function reportRound(subject, program, r) {
     if (r.points > 0) addPoints(subject, r.points);
+    let status = null;
     if (player && r.total > 0) {
-      Online.submitRound(player.id, { subject, program, ...r }).then(ok => { if (ok) syncPoints(); });
+      status = el('p', { class: 'save-status small', text: `⏳ ${t('saving')}` });
+      renderPending();
+      Online.submitRound(player.id, { subject, program, ...r }).then(res => {
+        const text = res.status === 'saved' ? `✓ ${t('saved')}`
+          : res.status === 'offline' ? `⚠ ${t('savedLater')}`
+            : `✗ ${t('notSaved')}: ${t(res.reason === 'unknown_player' ? 'rejectPlayer' : res.reason === 'implausible' ? 'rejectImplausible' : 'rejectOther')}`;
+        status.textContent = text;
+        status.className = `save-status small ${res.status}`;
+        syncPoints();
+      });
     }
     const s = SF.subject(subject);
     return el('div', { class: 'round-info' },
       el('p', {}, `${s.icon} ${L(s.title)}: `, el('strong', { 'data-points': subject, text: t('pointsN', { p: fmt(subjectPoints(subject)) }) })),
+      status,
       player ? null : el('p', { class: 'muted small' }, t('guestHint'), ' ',
         el('button', { type: 'button', class: 'link', text: t('createPlayer'), onclick: openPlayerDialog })),
     );
+  }
+
+  /** Kopfzeile: noch nicht gesendete Runden des Spielers („⏳ 1“). */
+  function renderPending() {
+    const badge = $('pending-badge');
+    const n = player ? Online.pendingCount(player.id) : 0;
+    badge.classList.toggle('hidden', n === 0);
+    badge.textContent = n ? `⏳ ${n}` : '';
+    badge.title = n ? t('pendingN', { n }) : '';
   }
 
   // ---------- Hilfen ----------
@@ -191,6 +211,7 @@
     document.querySelectorAll('[data-i18n-placeholder]').forEach(n => { n.placeholder = t(n.dataset.i18nPlaceholder); });
     document.querySelectorAll('.lang-switch button').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
     $('player-name').textContent = player ? player.name : t('guest');
+    renderPending();
   }
 
   document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => {
@@ -306,6 +327,7 @@
 
   // ---------- Start ----------
   window.addEventListener('online', () => Online.flush().then(ok => { if (ok) syncPoints(); }));
+  Online.onQueueChange(renderPending);
   $('footer').textContent = `Schoolfrens v${APP_VERSION}`;
   applyTexts();
   Router.start(r => { route = r; render(); });

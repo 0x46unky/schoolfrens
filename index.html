@@ -2,17 +2,17 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <script src="gate.js?v=15"></script>
+  <script src="gate.js?v=16"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Schoolfrens</title>
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
   <header class="topbar">
     <a class="logo" href="#/">Schoolfrens</a>
     <div id="points" class="points" aria-label="Points"></div>
     <div class="actions">
-      <button type="button" id="btn-player" class="player-btn" data-i18n-title="player" title="Player">👤 <span id="player-name">Guest</span></button>
+      <button type="button" id="btn-player" class="player-btn" data-i18n-title="player" title="Player">👤 <span id="player-name">Guest</span><span id="pending-badge" class="pending hidden"></span></button>
       <button type="button" id="btn-board" class="icon-btn" data-i18n-title="leaderboard" title="Leaderboard">🏆</button>
       <div class="lang-switch" role="group" aria-label="Language">
         <button type="button" data-lang="en">EN</button>
@@ -85,43 +85,43 @@
 
   <p id="footer" class="footer">Schoolfrens</p>
 
-  <script src="js/config.js?v=15"></script>
-  <script src="js/i18n.js?v=15"></script>
-  <script src="js/ui.js?v=15"></script>
-  <script src="js/store.js?v=15"></script>
-  <script src="js/online.js?v=15"></script>
-  <script src="js/subjects.js?v=15"></script>
-  <script src="js/router.js?v=15"></script>
-  <script src="js/quiz.js?v=15"></script>
-  <script src="js/speech.js?v=15"></script>
-  <script src="js/music.js?v=15"></script>
-  <script src="js/data/englisch-vokabeln.js?v=15"></script>
+  <script src="js/config.js?v=16"></script>
+  <script src="js/i18n.js?v=16"></script>
+  <script src="js/ui.js?v=16"></script>
+  <script src="js/store.js?v=16"></script>
+  <script src="js/online.js?v=16"></script>
+  <script src="js/subjects.js?v=16"></script>
+  <script src="js/router.js?v=16"></script>
+  <script src="js/quiz.js?v=16"></script>
+  <script src="js/speech.js?v=16"></script>
+  <script src="js/music.js?v=16"></script>
+  <script src="js/data/englisch-vokabeln.js?v=16"></script>
   <!-- Unterprogramme: je eine Datei, vor app.js einbinden -->
-  <script src="js/programs/mathe-kopfrechnen.js?v=15"></script>
-  <script src="js/programs/mathe-einmaleins.js?v=15"></script>
-  <script src="js/programs/mathe-zahlen.js?v=15"></script>
-  <script src="js/programs/mathe-groessen.js?v=15"></script>
-  <script src="js/programs/mathe-brueche.js?v=15"></script>
-  <script src="js/programs/mathe-flaeche.js?v=15"></script>
-  <script src="js/programs/mathe-teiler.js?v=15"></script>
-  <script src="js/programs/englisch-vokabeln.js?v=15"></script>
-  <script src="js/programs/englisch-verben.js?v=15"></script>
-  <script src="js/programs/englisch-grammatik.js?v=15"></script>
-  <script src="js/programs/musik-noten.js?v=15"></script>
-  <script src="js/programs/musik-intervalle.js?v=15"></script>
-  <script src="js/programs/musik-notenwerte.js?v=15"></script>
-  <script src="js/programs/musik-begriffe.js?v=15"></script>
-  <script src="js/programs/musik-hoeren.js?v=15"></script>
-  <script src="js/programs/biologie-lebewesen.js?v=15"></script>
-  <script src="js/programs/biologie-wirbeltiere.js?v=15"></script>
-  <script src="js/programs/biologie-pflanzen.js?v=15"></script>
-  <script src="js/programs/biologie-ernaehrung.js?v=15"></script>
-  <script src="js/programs/biologie-koerper.js?v=15"></script>
-  <script src="js/programs/religion-bibel.js?v=15"></script>
-  <script src="js/programs/religion-jesus.js?v=15"></script>
-  <script src="js/programs/religion-feste.js?v=15"></script>
-  <script src="js/programs/religion-religionen.js?v=15"></script>
-  <script src="js/programs/religion-kirche.js?v=15"></script>
-  <script src="js/app.js?v=15"></script>
+  <script src="js/programs/mathe-kopfrechnen.js?v=16"></script>
+  <script src="js/programs/mathe-einmaleins.js?v=16"></script>
+  <script src="js/programs/mathe-zahlen.js?v=16"></script>
+  <script src="js/programs/mathe-groessen.js?v=16"></script>
+  <script src="js/programs/mathe-brueche.js?v=16"></script>
+  <script src="js/programs/mathe-flaeche.js?v=16"></script>
+  <script src="js/programs/mathe-teiler.js?v=16"></script>
+  <script src="js/programs/englisch-vokabeln.js?v=16"></script>
+  <script src="js/programs/englisch-verben.js?v=16"></script>
+  <script src="js/programs/englisch-grammatik.js?v=16"></script>
+  <script src="js/programs/musik-noten.js?v=16"></script>
+  <script src="js/programs/musik-intervalle.js?v=16"></script>
+  <script src="js/programs/musik-notenwerte.js?v=16"></script>
+  <script src="js/programs/musik-begriffe.js?v=16"></script>
+  <script src="js/programs/musik-hoeren.js?v=16"></script>
+  <script src="js/programs/biologie-lebewesen.js?v=16"></script>
+  <script src="js/programs/biologie-wirbeltiere.js?v=16"></script>
+  <script src="js/programs/biologie-pflanzen.js?v=16"></script>
+  <script src="js/programs/biologie-ernaehrung.js?v=16"></script>
+  <script src="js/programs/biologie-koerper.js?v=16"></script>
+  <script src="js/programs/religion-bibel.js?v=16"></script>
+  <script src="js/programs/religion-jesus.js?v=16"></script>
+  <script src="js/programs/religion-feste.js?v=16"></script>
+  <script src="js/programs/religion-religionen.js?v=16"></script>
+  <script src="js/programs/religion-kirche.js?v=16"></script>
+  <script src="js/app.js?v=16"></script>
 </body>
 </html>

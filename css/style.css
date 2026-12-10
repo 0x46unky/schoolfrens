@@ -307,3 +307,10 @@ dialog h2 { margin: 0 0 1rem; color: var(--accent); }
 .plant .part .line { fill: none; stroke: #6b5a8e; stroke-width: 3; stroke-linecap: round; }
 .plant .part.on { fill: var(--pink); stroke: #8c2445; }
 .plant .part.on .line { stroke: var(--pink); stroke-width: 5; }
+
+/* Speicherstatus einer Runde (Ergebnisseite) und wartende Runden (Kopfzeile) */
+.save-status { color: var(--muted); }
+.save-status.saved { color: var(--accent); }
+.save-status.offline { color: #f4b942; }
+.save-status.rejected { color: #ff8a8a; }
+.player-btn .pending { margin-left: .4em; font-size: .8em; color: #f4b942; }

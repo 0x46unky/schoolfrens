@@ -82,48 +82,86 @@ const Online = (() => {
     .filter(e => e.player === playerId && e.subject === subject)
     .reduce((sum, e) => sum + e.points, 0);
 
+  const pendingCount = playerId => readPending().filter(e => e.player === playerId).length;
+
+  // Ergebnis je Runde (für die Anzeige auf der Ergebnisseite):
+  // { status: 'saved' } | { status: 'rejected', reason } | { status: 'offline' }
+  const waiting = new Map();   // Runden-ID → resolve
+  const listeners = new Set(); // werden nach jedem Durchlauf aufgerufen (z. B. Anzeige „1 Runde wartet“)
+  const settle = (id, result) => { const done = waiting.get(id); if (done) { waiting.delete(id); done(result); } };
+  const REJECT = /implausible|unknown_player|foreign key|violates|invalid input/i;
+
   let flushing = null;
 
   /** Überträgt alle offenen Runden. true, wenn die Warteschlange danach leer ist. */
+  // Wichtig: flushing erst über .finally() zurücksetzen. Ein try/finally im async-Block lief bei leerer
+  // Warteschlange synchron durch, bevor flushing gesetzt war – danach blieb flushing für immer belegt
+  // und keine Runde wurde mehr gesendet (Fehler bis v15).
   function flush() {
-    if (flushing) return flushing;
-    flushing = (async () => {
-      try {
-        let list = readPending();
-        while (list.length) {
-          const e = list[0];
-          try {
-            await rpc('school_submit_round', {
-              p_player: e.player, p_subject: e.subject, p_program: e.program,
-              p_correct: e.correct, p_total: e.total, p_points: e.points, p_duration_ms: e.duration,
-            });
-          } catch (err) {
-            if (err.message === 'too_fast') { await new Promise(r => setTimeout(r, RETRY_DELAY)); continue; }
-            if (/implausible|unknown_player|foreign key|violates|invalid input/i.test(err.message)) {
-              console.warn('Schoolfrens: round discarded', err.message);
-            } else {
-              return false; // offline o. Ä.: später erneut
-            }
-          }
-          list = readPending().slice(1);
-          writePending(list);
-        }
-        return true;
-      } finally {
+    if (!flushing) {
+      flushing = sendQueue().finally(() => {
         flushing = null;
-      }
-    })();
+        listeners.forEach(fn => fn());
+      });
+    }
     return flushing;
   }
 
-  /** @param {{subject, program, correct, total, points, durationMs}} r */
-  function submitRound(playerId, r) {
-    writePending([...readPending(), {
-      player: playerId, subject: r.subject, program: r.program, correct: r.correct,
-      total: r.total, points: r.points, duration: Math.round(r.durationMs),
-    }]);
-    return flush();
+  async function sendQueue() {
+    let list = readPending();
+    while (list.length) {
+      const e = list[0];
+      let result = { status: 'saved' };
+      try {
+        await rpc('school_submit_round', {
+          p_player: e.player, p_subject: e.subject, p_program: e.program,
+          p_correct: e.correct, p_total: e.total, p_points: e.points, p_duration_ms: e.duration,
+        });
+      } catch (err) {
+        if (err.message === 'too_fast') { await new Promise(r => setTimeout(r, RETRY_DELAY)); continue; }
+        if (!REJECT.test(err.message)) {
+          // offline o. Ä.: Runden bleiben in der Warteschlange und werden später erneut gesendet
+          for (const w of list) settle(w.id, { status: 'offline' });
+          return false;
+        }
+        console.warn('Schoolfrens: round rejected', err.message);
+        result = { status: 'rejected', reason: (err.message.match(REJECT) || [err.message])[0].toLowerCase() };
+      }
+      list = readPending().slice(1);
+      writePending(list);
+      settle(e.id, result);
+    }
+    return true;
   }
 
-  return { getPlayer, clearPlayer, register, login, myPoints, leaderboard, submitRound, pendingPoints, flush };
+  /**
+   * Stellt eine Runde in die Warteschlange und sendet sie.
+   * @param {{subject, program, correct, total, points, durationMs}} r
+   * @returns {Promise<{status: 'saved'|'rejected'|'offline', reason?: string}>}
+   */
+  function submitRound(playerId, r) {
+    const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+    writePending([...readPending(), {
+      id, player: playerId, subject: r.subject, program: r.program, correct: r.correct,
+      total: r.total, points: r.points, duration: Math.round(r.durationMs),
+    }]);
+    const result = new Promise(resolve => waiting.set(id, resolve));
+    (async () => {
+      // Lief gerade schon ein Durchlauf, kann er die neue Runde verpasst haben → bis zu zweimal nachfassen.
+      for (let i = 0; i < 3 && waiting.has(id); i++) {
+        const ok = await flush();
+        if (!ok) break;
+      }
+      settle(id, { status: readPending().some(e => e.id === id) ? 'offline' : 'saved' });
+    })();
+    return result;
+  }
+
+  /** fn wird nach jedem Sendeversuch aufgerufen. */
+  const onQueueChange = fn => listeners.add(fn);
+
+  return {
+    getPlayer, clearPlayer, register, login, myPoints, leaderboard,
+    submitRound, pendingPoints, pendingCount, onQueueChange, flush,
+  };
 })();
