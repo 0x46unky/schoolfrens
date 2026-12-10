@@ -312,4 +312,37 @@ const Quiz = {
       unmount() { stop(); if (cfg.unmount) cfg.unmount(); },
     });
   },
+
+  // ---------- Hilfen für Wissensfragen (Biologie, Religion) ----------
+  // Texte sind 'x' oder { de, en }.
+  L(ctx, o) { return o == null ? '' : typeof o === 'object' ? (o[ctx.lang] ?? o.de) : String(o); },
+
+  // Auswahlfrage. show: Begriff groß über der Frage (small: kleiner, für Sätze).
+  // wrong: falsche Antworten (es werden n − 1 gezogen) oder options: feste Auswahl in fester Reihenfolge.
+  choice(ctx, { prompt, show, small, answer, wrong = [], options, note, review, key, n = 4 }) {
+    const L = o => Quiz.L(ctx, o);
+    const a = L(answer);
+    const shown = L(show);
+    const list = options ? options.map(L)
+      : UI.shuffle([a, ...UI.sample([...new Set(wrong.map(L))].filter(w => w !== a), n - 1)]);
+    return {
+      prompt: L(prompt),
+      visual: shown ? () => UI.el('div', { class: small ? 'term small' : 'term', text: shown }) : undefined,
+      answer: a, answerLabel: note ? `${a} – ${L(note)}` : a,
+      choices: list.map(x => ({ label: x, value: x })),
+      key: key ?? (shown || L(prompt)),
+      review: review ?? `${shown || L(prompt)} → ${a}`,
+    };
+  },
+
+  // Paare [Frage, Antwort, Hinweis?]: falsche Antworten sind die Antworten der anderen Paare.
+  // reverse: Antwort zeigen, Frage suchen.
+  pair(ctx, list, { prompt, small, reverse, n = 4 }) {
+    const item = UI.pick(list);
+    const [q, a] = reverse ? [item[1], item[0]] : [item[0], item[1]];
+    return Quiz.choice(ctx, {
+      prompt, show: q, small, answer: a, note: reverse ? null : item[2], n,
+      wrong: list.filter(x => x !== item).map(x => (reverse ? x[0] : x[1])),
+    });
+  },
 };

@@ -34,8 +34,8 @@ Farbschema wie Snekfrens.
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) · ✅ Brüche (Anteile erkennen, Bruchteil, Ganzes) · ✅ Umfang & Fläche (Rechteck, Quadrat, rückwärts, L-Form, Flächeneinheiten) · ✅ Teiler & Primzahlen (Klasse 6) |
 | 💬 Englisch | ✅ Vokabeln (11 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (Klasse 6: simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does, present progressive, my/your und s-genitive) |
 | 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) · ✅ Zeichen & Begriffe (Dynamik, Tempo, Artikulation, Vorzeichen) · ✅ Dur, Moll & Takt (Dur/Moll, Konsonanz/Dissonanz, Takt hören, Taktart erkennen) |
-| 🌱 Biologie | ⬜ Lebewesen & Zelle (Kennzeichen des Lebendigen, Tier- und Pflanzenzelle, Mikroskop, Zelle–Gewebe–Organ) · ✅ Wirbeltiere (Wirbeltierklassen, Merkmale, Nutztiere und ihre Wildformen, Angepasstheit) · ⬜ Pflanzen (Pflanzenorgane, Blütenteile, Bestäubung, Fotosynthese als Wortgleichung, Ausbreitung, Keimung) · ⬜ Ernährung & Verdauung (Nährstoffe, Nährstoffnachweise, Verdauungsorgane und ihre Aufgaben) · ⬜ Atmung, Blut & Bewegung (Klasse 6: Atemweg, Blutbestandteile, Herz und Kreislauf, Skelett, Gelenke, Gegenspielerprinzip) |
-| 🕊️ Religion | ✅ Bibel (Altes/Neues Testament, Aufbau, Bibelstellen lesen, biblische Personen) · ⬜ Jesus und seine Zeit (Stationen, Orte, Gruppen wie Pharisäer, Zöllner, Römer; Messias) · ⬜ Feste & Kirchenjahr (Reihenfolge und Bedeutung christlicher Feste; jüdische und muslimische Feste) · ⬜ Judentum, Christentum, Islam (Synagoge, Kirche, Moschee; Heilige Schriften, Symbole, Rituale, Abraham) · ⬜ Kirche & Konfessionen (Klasse 6: Kirchenraum, katholisch/evangelisch, Pfingsten, Paulus, Ökumene) |
+| 🌱 Biologie | ✅ Lebewesen & Zelle (Kennzeichen des Lebendigen, Tier- und Pflanzenzelle, Mikroskop, Zelle–Gewebe–Organ) · ✅ Wirbeltiere (Wirbeltierklassen, Merkmale, Nutztiere und ihre Wildformen, Angepasstheit) · ✅ Pflanzen (Pflanzenorgane, Blütenteile, Bestäubung, Fotosynthese als Wortgleichung, Ausbreitung, Keimung) · ✅ Ernährung & Verdauung (Nährstoffe, Nährstoffnachweise, Verdauungsorgane und ihre Aufgaben) · ✅ Atmung, Blut & Bewegung (Klasse 6: Atemweg, Blutbestandteile, Herz und Kreislauf, Skelett, Gelenke, Gegenspielerprinzip) |
+| 🕊️ Religion | ✅ Bibel (Altes/Neues Testament, Aufbau, Bibelstellen lesen, biblische Personen) · ✅ Jesus und seine Zeit (Stationen, Orte, Gruppen wie Pharisäer, Zöllner, Römer; Messias) · ✅ Feste & Kirchenjahr (Reihenfolge und Bedeutung christlicher Feste; jüdische und muslimische Feste) · ✅ Judentum, Christentum, Islam (Synagoge, Kirche, Moschee; Heilige Schriften, Symbole, Rituale, Abraham) · ✅ Kirche & Konfessionen (Klasse 6: Kirchenraum, katholisch/evangelisch, Pfingsten, Paulus, Ökumene) |
 
 ## Abgleich mit dem Kernlehrplan NRW, Gymnasium G9 (Stand 10.12.2026)
 Die Kernlehrpläne beschreiben Kompetenzen **bis zum Ende der Erprobungsstufe (Klasse 6)**, nicht je
@@ -72,6 +72,16 @@ Konfessionen unterscheiden (z. B. Zahl der biblischen Bücher, Sakramente, Firmu
 wie Ijob/Hiob), wird das in der Aufgabe genannt oder die Frage weggelassen. Bibelstellen werden in der
 gemeinsamen Schreibweise der Einheitsübersetzung und der Lutherbibel (Loccumer Richtlinien) abgefragt.
 
+**Faktenprüfung (Dezember 2026):** Jede Aussage in Biologie und Religion wurde gegen deutsche Wikipedia-Artikel
+und bei Bibelstellen gegen bibleserver.com (Einheitsübersetzung 2016 und Lutherbibel 2017) geprüft; die
+Artikel stehen jeweils oben in der Programmdatei. Ungenaues wurde korrigiert (z. B. Hausschaf ← Armenisches
+Mufflon, Wolf jagt meist 1–2 km, Dromedar-Höcker speichert Fett, Zakat als Pflichtabgabe, Christi Himmelfahrt
+am 40. Tag der Osterzeit, Pilatus als Präfekt), nicht Belegbares wurde entfernt (z. B. Reißzähne, Seehund,
+Fettfleckprobe, Grob-/Feintrieb). Ohne eigenen Beleg geblieben sind nur allgemeine Wortbedeutungen
+(Gleichnis, Psalm, Prophet, Taufe, Altar) und offensichtliche Beispiele (Stein ist kein Lebewesen, Kartoffel
+enthält Stärke). Glaubensaussagen sind als solche gekennzeichnet („nach muslimischem Glauben“), Unterschiede
+zwischen den Konfessionen werden beschrieben, nicht bewertet.
+
 „have got“ nennt der Kernlehrplan nicht ausdrücklich; ob es geübt wird, hängt vom Lehrwerk ab.
 
 ## Phasen
@@ -103,8 +113,9 @@ gemeinsamen Schreibweise der Einheitsübersetzung und der Lutherbibel (Loccumer 
 ### Phase 5 – Biologie und Religion
 - ✅ Biologie › Wirbeltiere
 - ✅ Religion › Bibel
-- ⬜ Biologie › Lebewesen & Zelle, Pflanzen, Ernährung & Verdauung, Atmung, Blut & Bewegung
-- ⬜ Religion › Feste & Kirchenjahr, Judentum, Christentum, Islam, Jesus und seine Zeit, Kirche & Konfessionen
+- ✅ Biologie › Lebewesen & Zelle, Pflanzen, Ernährung & Verdauung, Atmung, Blut & Bewegung
+- ✅ Religion › Feste & Kirchenjahr, Judentum, Christentum, Islam, Jesus und seine Zeit, Kirche & Konfessionen
+- ✅ Alle Aussagen in Biologie und Religion mit öffentlichen Quellen abgeglichen (siehe unten)
 
 ### Phase 6 – Ideen
 - ⬜ Fehler einer Runde gezielt wiederholen („Fehler üben“)

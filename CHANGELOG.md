@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v15** | Biologie und Religion vollständig, alle Aussagen mit Quellen geprüft | – |
 | **v14** | Passwortabfrage für neue Spieler (schwache Hürde, nur wer den Link und das Passwort kennt) | – |
 | **v13** | Neue Fächer Biologie und Religion: Wirbeltiere, Bibel | – |
 | **v12** | Spieler aus Blockfrens3D und Tankfrens werden übernommen | – |

@@ -299,3 +299,11 @@ dialog h2 { margin: 0 0 1rem; color: var(--accent); }
 .term { font-size: clamp(1.7rem, 7vw, 2.4rem); font-weight: 800; text-align: center; line-height: 1.25;
   color: var(--c, var(--text)); padding: .2em .4em; max-width: 34rem; margin: 0 auto; overflow-wrap: anywhere; }
 .term.small { font-size: clamp(1.1rem, 4.4vw, 1.4rem); font-weight: 600; color: var(--text); }
+
+/* Biologie-Zeichnungen (Blüte): helles Papier wie bei den Noten, markierter Teil in Pink */
+.plant { background: #f4effc; border-radius: 10px; }
+.plant .stem { stroke: #4f8f5a; stroke-width: 6; stroke-linecap: round; fill: none; }
+.plant .part { fill: #cfc3e6; stroke: #6b5a8e; stroke-width: 1.5; }
+.plant .part .line { fill: none; stroke: #6b5a8e; stroke-width: 3; stroke-linecap: round; }
+.plant .part.on { fill: var(--pink); stroke: #8c2445; }
+.plant .part.on .line { stroke: var(--pink); stroke-width: 5; }

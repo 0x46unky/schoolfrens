@@ -1,5 +1,6 @@
 // Religion › Bibel (Kernlehrplan NRW G9 katholisch/evangelisch, Inhaltsfeld 5: Entstehung und Aufbau der Bibel,
 // Grundmotive und Gestalten der Bibel). Nur Inhalte, die für beide Konfessionen gleich sind.
+// Aussagen abgeglichen mit bibleserver.com (Einheitsübersetzung 2016, Lutherbibel 2017) und Wikipedia (Dezember 2026).
 (() => {
   const { el, pick, shuffle, sample, rand } = UI;
   const L = (ctx, o) => (typeof o === 'string' ? o : o[ctx.lang] || o.de);
@@ -126,7 +127,7 @@
     const sep = de ? ',' : ':';
     const kind = pick(['one', 'range', 'f', 'ff']);
     const v2 = v + rand(3, 12);
-    const suffix = { one: `${v}`, range: `${v}-${v2}`, f: `${v}f`, ff: `${v}ff` }[kind];
+    const suffix = { one: `${v}`, range: `${v}–${v2}`, f: `${v} f.`, ff: `${v} ff.` }[kind];
     const shown = `${abbr} ${ch}${sep}${suffix}`;
     // Psalmen haben keine Kapitel, sondern sind einzelne Psalmen: „Psalm 23, Vers 1“
     const chap = (c, x) => (abbr === 'Ps' ? `Psalm ${c}, ${x}`
@@ -158,21 +159,21 @@
   // [Name de, Name en, Beschreibung de, Beschreibung en]
   const PEOPLE = [
     ['Abraham', 'Abraham', 'verließ auf Gottes Ruf seine Heimat; Stammvater von Juden, Christen und Muslimen', 'left his home when God called him; forefather of Jews, Christians and Muslims'],
-    ['Sara', 'Sarah', 'Frau Abrahams; lachte, als ihr im hohen Alter ein Sohn versprochen wurde', 'Abraham’s wife; laughed when she was promised a son in old age'],
+    ['Sara', 'Sarah', 'Frau Abrahams; lachte heimlich, als ihr im hohen Alter ein Sohn verheißen wurde', 'Abraham’s wife; laughed to herself when she was promised a son in old age'],
     ['Isaak', 'Isaac', 'der Sohn von Abraham und Sara', 'the son of Abraham and Sarah'],
     ['Noach (Noah)', 'Noah', 'baute die Arche und überlebte die große Flut', 'built the ark and survived the great flood'],
     ['Mose', 'Moses', 'führte das Volk Israel aus Ägypten und empfing die Zehn Gebote', 'led the people of Israel out of Egypt and received the Ten Commandments'],
-    ['Josef', 'Joseph', 'wurde von seinen Brüdern verkauft und wurde in Ägypten ein mächtiger Mann', 'was sold by his brothers and became a powerful man in Egypt'],
+    ['Josef', 'Joseph', 'seine Brüder wollten ihn loswerden; er kam nach Ägypten und wurde dort ein mächtiger Mann', 'his brothers wanted to get rid of him; he came to Egypt and became a powerful man there'],
     ['David', 'David', 'besiegte als Hirtenjunge den Riesen Goliat und wurde König', 'defeated the giant Goliath as a shepherd boy and became king'],
-    ['Jona', 'Jonah', 'lief vor Gottes Auftrag davon und wurde von einem großen Fisch verschluckt', 'ran away from God’s task and was swallowed by a big fish'],
+    ['Jona', 'Jonah', 'floh vor Gottes Auftrag und wurde von einem großen Fisch verschlungen', 'fled from God’s task and was swallowed by a big fish'],
     ['Rut', 'Ruth', 'blieb treu bei ihrer Schwiegermutter Noomi und ging mit ihr nach Betlehem', 'stayed loyal to her mother-in-law Naomi and went with her to Bethlehem'],
     ['Adam und Eva', 'Adam and Eve', 'die ersten Menschen im Garten Eden', 'the first people in the Garden of Eden'],
     ['Maria', 'Mary', 'die Mutter Jesu', 'the mother of Jesus'],
     ['Johannes der Täufer', 'John the Baptist', 'taufte Jesus im Jordan', 'baptised Jesus in the river Jordan'],
     ['Petrus', 'Peter', 'Fischer und Jünger Jesu; verleugnete ihn dreimal', 'fisherman and disciple of Jesus; denied him three times'],
     ['Zachäus', 'Zacchaeus', 'ein Zöllner, der auf einen Baum stieg, um Jesus zu sehen', 'a tax collector who climbed a tree to see Jesus'],
-    ['Paulus', 'Paul', 'verfolgte zuerst die Christen, wurde dann Apostel und schrieb viele Briefe', 'first persecuted Christians, then became an apostle and wrote many letters'],
-    ['Pontius Pilatus', 'Pontius Pilate', 'der römische Statthalter, der Jesus zum Tod verurteilte', 'the Roman governor who sentenced Jesus to death'],
+    ['Paulus', 'Paul', 'hieß zuerst Saulus und verfolgte die Christen; vor Damaskus begegnete ihm Jesus; er schrieb viele Briefe', 'was first called Saul and persecuted Christians; Jesus appeared to him near Damascus; he wrote many letters'],
+    ['Pontius Pilatus', 'Pontius Pilate', 'der römische Präfekt (Statthalter) von Judäa, der Jesus zum Tod verurteilte', 'the Roman prefect (governor) of Judaea who sentenced Jesus to death'],
   ];
 
   function personen(ctx) {

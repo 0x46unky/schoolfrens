@@ -33,6 +33,16 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
 - **Musik › Zeichen & Begriffe**: Dynamik (pp bis ff, crescendo), Tempo und Artikulation (ritardando, accelerando, legato, staccato), Vorzeichen (fis, es, b …).
 - **Biologie › Wirbeltiere**: Wirbeltierklassen zuordnen, Merkmale (Atmung, Haut, Eier, gleichwarm/wechselwarm), Nutztiere und ihre Wildformen, Gebisse, Angepasstheit von Säugetieren und Vögeln.
 - **Religion › Bibel**: Altes oder Neues Testament, Aufbau und Entstehung, Textsorten, Bibelstellen lesen (Mk 4,30), Personen der Bibel. Für katholischen und evangelischen Unterricht.
+- **Biologie › Lebewesen & Zelle**: Kennzeichen des Lebendigen, Tier- und Pflanzenzelle, Mikroskop (Gesamtvergrößerung), Zelle – Gewebe – Organ – Organismus.
+- **Biologie › Pflanzen**: Blütenteile an einer Zeichnung, Pflanzenorgane, Fotosynthese und Keimung, Bestäubung und Ausbreitung.
+- **Biologie › Ernährung & Verdauung**: Nährstoffe und ihre Energie, Nachweise, Weg der Nahrung, Verdauungsorgane.
+- **Biologie › Atmung, Blut & Bewegung** (Stoff ab Klasse 6): Atemweg, Gasaustausch, Rauchen, Blut und Herz, Gelenke, Knochen, Muskeln.
+- **Religion › Jesus und seine Zeit**: Orte, Stationen seines Lebens, Menschen zur Zeit Jesu, Begriffe und Gleichnisse.
+- **Religion › Feste & Kirchenjahr**: Reihenfolge im Kirchenjahr, christliche Feste, jüdische und muslimische Feste.
+- **Religion › Judentum, Christentum, Islam**: Synagoge, Kirche, Moschee; Schriften, Symbole, Rituale, Abraham.
+- **Religion › Kirche & Konfessionen** (Stoff ab Klasse 6): Pfingsten und Paulus, Kirchenraum, katholisch und evangelisch, Ökumene.
+
+Alle Aussagen in Biologie und Religion sind mit öffentlichen Quellen (Wikipedia, bibleserver.com) abgeglichen.
 
 Ideen für weitere Übungen: siehe Plan.
 

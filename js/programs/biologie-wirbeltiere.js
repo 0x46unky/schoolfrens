@@ -1,5 +1,6 @@
 // Biologie › Wirbeltiere (Kernlehrplan NRW G9, Inhaltsfeld 1; Beispiel-Lehrplan UV 5.2 und 5.3):
 // Wirbeltierklassen, Merkmale, Nutztiere und ihre Wildformen, Angepasstheit von Säugetieren und Vögeln.
+// Alle Aussagen sind mit Wikipedia-Artikeln abgeglichen (Dezember 2026); ungenaue oder nicht belegbare wurden entfernt.
 (() => {
   const { el, pick, shuffle, sample } = UI;
   const L = (ctx, o) => (typeof o === 'string' ? o : o[ctx.lang] || o.de);
@@ -31,12 +32,12 @@
     ['Schildkröte', 'tortoise', 'rept', { de: 'Hornschuppen, Eier an Land', en: 'horny scales, lays eggs on land' }],
     ['Chamäleon', 'chameleon', 'rept'],
     ['Amsel', 'blackbird', 'vogel'], ['Mäusebussard', 'buzzard', 'vogel'], ['Stockente', 'mallard', 'vogel'],
-    ['Pinguin', 'penguin', 'vogel', { de: 'hat Federn und legt Eier mit Kalkschale – kann nur nicht fliegen', en: 'has feathers and lays eggs with a hard shell – it just cannot fly' }],
+    ['Pinguin', 'penguin', 'vogel', { de: 'hat Federn und einen Schnabel – kann nur nicht fliegen', en: 'has feathers and a beak – it just cannot fly' }],
     ['Strauß', 'ostrich', 'vogel', { de: 'hat Federn – kann nur nicht fliegen', en: 'has feathers – it just cannot fly' }],
     ['Haushuhn', 'chicken', 'vogel'], ['Waldkauz', 'tawny owl', 'vogel'],
     ['Wal', 'whale', 'saeug', { de: 'atmet mit Lungen und säugt seine Jungen', en: 'breathes with lungs and feeds its young on milk' }],
     ['Delfin', 'dolphin', 'saeug', { de: 'atmet mit Lungen und säugt seine Jungen', en: 'breathes with lungs and feeds its young on milk' }],
-    ['Fledermaus', 'bat', 'saeug', { de: 'hat Fell und säugt ihre Jungen – fliegt mit einer Flughaut', en: 'has fur and feeds its young on milk – flies with skin wings' }],
+    ['Fledermaus', 'bat', 'saeug', { de: 'säugt ihre Jungen – fliegt mit einer Flughaut', en: 'feeds its young on milk – flies with skin wings' }],
     ['Seehund', 'seal', 'saeug'], ['Maulwurf', 'mole', 'saeug'], ['Igel', 'hedgehog', 'saeug'],
     ['Hund', 'dog', 'saeug'], ['Pferd', 'horse', 'saeug'], ['Känguru', 'kangaroo', 'saeug'], ['Mensch', 'human', 'saeug'],
   ];
@@ -58,20 +59,19 @@
   const FEATURES = [
     ['fisch', 'atmen ihr ganzes Leben mit Kiemen', 'breathe with gills all their lives'],
     ['fisch', 'bewegen sich mit Flossen fort', 'move with fins'],
-    ['fisch', 'haben eine Haut mit Knochenschuppen und Schleim', 'have skin with bony scales and slime'],
+    ['fisch', 'umfassen Knochenfische (z. B. Forelle) und Knorpelfische (z. B. Hai)', 'include bony fish like trout and cartilaginous fish like sharks'],
     ['amph', 'haben eine feuchte, nackte Haut mit Drüsen', 'have moist, bare skin with glands'],
-    ['amph', 'Larven atmen mit Kiemen, Erwachsene mit Lunge und Haut', 'larvae breathe with gills, adults with lungs and skin'],
-    ['amph', 'aus der Kaulquappe wird ein Frosch (Metamorphose)', 'a tadpole turns into a frog (metamorphosis)'],
+    ['amph', 'atmen als Larven mit Kiemen, als erwachsene Tiere meist mit Lunge und Haut', 'breathe with gills as larvae and mostly with lungs and skin as adults'],
+    ['amph', 'umfassen Frösche, Kröten, Molche und Salamander', 'include frogs, toads, newts and salamanders'],
+    ['amph', 'verwandeln sich von der Larve zum erwachsenen Tier (aus der Kaulquappe wird ein Frosch)', 'change from larva to adult (a tadpole turns into a frog)'],
     ['rept', 'haben eine trockene Haut mit Hornschuppen', 'have dry skin with horny scales'],
-    ['rept', 'legen Eier mit ledriger Schale an Land', 'lay eggs with a leathery shell on land'],
-    ['rept', 'häuten sich, weil die Hornhaut nicht mitwächst', 'shed their skin because it does not grow with them'],
+    ['rept', 'umfassen Echsen, Schlangen, Schildkröten und Krokodile', 'include lizards, snakes, turtles and crocodiles'],
     ['vogel', 'haben Federn', 'have feathers'],
-    ['vogel', 'legen Eier mit harter Kalkschale', 'lay eggs with a hard chalky shell'],
     ['vogel', 'haben leichte, hohle Röhrenknochen', 'have light, hollow bones'],
     ['vogel', 'haben einen Schnabel ohne Zähne', 'have a beak without teeth'],
-    ['saeug', 'haben Haare oder ein Fell', 'have hair or fur'],
+    ['saeug', 'haben meist Haare oder ein Fell (Wale sind fast haarlos)', 'mostly have hair or fur (whales are almost hairless)'],
     ['saeug', 'säugen ihre Jungen mit Milch', 'feed their young on milk'],
-    ['saeug', 'die Jungen wachsen meist im Mutterleib heran', 'the young usually grow inside the mother'],
+    ['saeug', 'lassen ihre Jungen meist im Mutterleib heranwachsen', 'mostly let their young grow inside the mother'],
   ];
   // Körpertemperatur: gilt für mehrere Klassen → eigene Frage mit zwei Antworten
   const WARM = { fisch: false, amph: false, rept: false, vogel: true, saeug: true };
@@ -96,8 +96,8 @@
     const [c, de, en] = pick(FEATURES);
     const text = ctx.lang === 'de' ? de : en;
     return {
-      prompt: L(ctx, { de: 'Welche Wirbeltiere …', en: 'Which vertebrates …' }),
-      visual: () => el('div', { class: 'term small', text: `… ${text}` }),
+      prompt: L(ctx, { de: 'Welche Wirbeltierklasse ist gemeint?', en: 'Which vertebrate class is meant?' }),
+      visual: () => el('div', { class: 'term small', text: L(ctx, { de: `Sie ${text}.`, en: `They ${text}.` }) }),
       answer: c, answerLabel: L(ctx, CLASSES[c]),
       choices: ORDER.map(k => ({ label: L(ctx, CLASSES[k]), value: k })),
       key: de, review: `${L(ctx, CLASSES[c])}: ${text}`,
@@ -110,7 +110,7 @@
     ['Hausschwein', 'domestic pig', 'Wildschwein', 'wild boar'],
     ['Hausrind', 'cattle', 'Auerochse', 'aurochs'],
     ['Haushuhn', 'chicken', 'Bankivahuhn', 'red junglefowl'],
-    ['Hausschaf', 'sheep', 'Mufflon', 'mouflon'],
+    ['Hausschaf', 'sheep', 'Armenisches Mufflon (Wildschaf)', 'Armenian mouflon (wild sheep)'],
     ['Hausziege', 'goat', 'Bezoarziege', 'wild goat (bezoar)'],
     ['Hauskatze', 'house cat', 'Falbkatze (Afrikanische Wildkatze)', 'African wildcat'],
     ['Hausente', 'domestic duck', 'Stockente', 'mallard'],
@@ -125,15 +125,14 @@
   const EATERS = [
     ['Rind', 'cow', 'pflanze'], ['Pferd', 'horse', 'pflanze'], ['Schaf', 'sheep', 'pflanze'], ['Kaninchen', 'rabbit', 'pflanze'],
     ['Reh', 'roe deer', 'pflanze'], ['Ziege', 'goat', 'pflanze'],
-    ['Wolf', 'wolf', 'fleisch'], ['Hauskatze', 'house cat', 'fleisch'], ['Fuchs', 'fox', 'fleisch'], ['Löwe', 'lion', 'fleisch'],
-    ['Schwein', 'pig', 'alles'], ['Wildschwein', 'wild boar', 'alles'], ['Mensch', 'human', 'alles'], ['Braunbär', 'brown bear', 'alles'],
+    ['Wolf', 'wolf', 'fleisch'], ['Hauskatze', 'house cat', 'fleisch'], ['Löwe', 'lion', 'fleisch'],
+    ['Schwein', 'pig', 'alles'], ['Wildschwein', 'wild boar', 'alles'], ['Mensch', 'human', 'alles'],
+    ['Braunbär', 'brown bear', 'alles'], ['Rotfuchs', 'red fox', 'alles'],
   ];
   const TEETH = [
-    ['pflanze', 'breite Backenzähne mit Schmelzfalten zum Zermahlen', 'broad molars with enamel ridges for grinding'],
-    ['pflanze', 'das Rind hat oben keine Schneidezähne, sondern eine Hornplatte', 'a cow has no upper front teeth, only a hard pad'],
-    ['fleisch', 'lange, spitze Eckzähne (Fangzähne) zum Festhalten der Beute', 'long, pointed canines to hold prey'],
-    ['fleisch', 'Reißzähne, die wie eine Schere Fleisch zerschneiden', 'carnassial teeth that cut meat like scissors'],
-    ['alles', 'Backenzähne mit Höckern – zum Kauen von Pflanzen und Fleisch', 'molars with bumps – for chewing plants and meat'],
+    ['pflanze', 'breite Schneidezähne zum Abschneiden, kleine oder fehlende Eckzähne, breite Backenzähne', 'broad front teeth for cutting, small or no canines, broad molars'],
+    ['fleisch', 'vergrößerte, spitze Eckzähne', 'enlarged, pointed canines'],
+    ['alles', 'Backenzähne mit Höckern', 'molars with bumps'],
   ];
 
   function nutztiere(ctx) {
@@ -177,18 +176,15 @@
   const ADAPT = [
     ['Maulwurf', 'mole', 'Vorderbeine wie Schaufeln, samtiges Fell ohne Strich – lebt unter der Erde', 'front legs like shovels, velvety fur – lives underground'],
     ['Fledermaus', 'bat', 'Flughaut zwischen den langen Fingern, orientiert sich nachts mit Ultraschall', 'skin wings between long fingers, finds its way at night with ultrasound'],
-    ['Seehund', 'seal', 'stromlinienförmiger Körper, dicke Speckschicht, Flossen statt Füßen', 'streamlined body, thick layer of blubber, flippers instead of feet'],
     ['Igel', 'hedgehog', 'Stacheln zum Schutz, hält im Winter Winterschlaf', 'spines for protection, hibernates in winter'],
-    ['Pferd', 'horse', 'lange Beine mit Hufen – ein schnelles Fluchttier der Steppe', 'long legs with hooves – a fast prey animal of the grasslands'],
     ['Hauskatze', 'house cat', 'einziehbare Krallen, Zehengänger, schleicht sich lautlos an die Beute an', 'retractable claws, walks on its toes, sneaks up on prey silently'],
-    ['Wolf', 'wolf', 'jagt im Rudel und verfolgt die Beute ausdauernd über weite Strecken', 'hunts in a pack and chases prey over long distances'],
-    ['Eichhörnchen', 'squirrel', 'buschiger Schwanz zum Steuern beim Springen, scharfe Krallen zum Klettern', 'bushy tail for steering when jumping, sharp claws for climbing'],
-    ['Buntspecht', 'great spotted woodpecker', 'Meißelschnabel, Stützschwanz und lange Zunge – holt Insekten aus dem Holz', 'chisel-shaped beak, stiff tail and long tongue – gets insects out of wood'],
-    ['Stockente', 'mallard', 'Schwimmhäute zwischen den Zehen, eingefettetes Gefieder', 'webbed feet, oiled feathers'],
-    ['Waldkauz', 'tawny owl', 'große Augen für die Nacht, lautloser Flug durch weiche Federränder', 'large eyes for the night, silent flight thanks to soft feather edges'],
-    ['Mäusebussard', 'buzzard', 'Hakenschnabel und Krallen zum Greifen, scharfe Augen aus großer Höhe', 'hooked beak and gripping talons, sharp eyes from high up'],
+    ['Wolf', 'wolf', 'jagt im Rudel und hetzt die Beute meist über ein bis zwei Kilometer', 'hunts in a pack and chases prey, usually for one or two kilometres'],
+    ['Eichhörnchen', 'squirrel', 'der Schwanz hilft beim Klettern beim Balancieren und dient beim Springen als Steuer', 'its tail helps it balance when climbing and steer when jumping'],
+    ['Buntspecht', 'great spotted woodpecker', 'stützt sich mit den Schwanzfedern ab; eine federnde Verbindung zwischen Schnabel und Schädel dämpft die Schläge', 'props itself up on its tail feathers; a springy joint between beak and skull absorbs the blows'],
+    ['Stockente', 'mallard', 'Schwimmhäute; fettet ihr Gefieder mit dem Fett aus der Bürzeldrüse ein', 'webbed feet; oils its feathers with fat from its preen gland'],
+    ['Waldkauz', 'tawny owl', 'vor allem nachts aktiv und fliegt fast lautlos', 'active mainly at night and flies almost silently'],
     ['Pinguin', 'penguin', 'Flügel als Flossen, dichtes Gefieder und Fettschicht gegen Kälte', 'wings used as flippers, dense feathers and fat against the cold'],
-    ['Dromedar', 'dromedary', 'kann lange ohne Wasser auskommen, breite Fußsohlen für den Sand', 'can go without water for a long time, broad feet for sand'],
+    ['Dromedar', 'dromedary', 'kommt lange ohne Wasser aus; der Höcker speichert Fett, kein Wasser', 'can go without water for a long time; its hump stores fat, not water'],
   ];
 
   function angepasst(ctx) {
