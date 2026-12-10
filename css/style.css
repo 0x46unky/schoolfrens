@@ -168,6 +168,17 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
   flex: 1; min-width: 0; text-align: center; font-size: 1.6rem; font-weight: 700;
   font-variant-numeric: tabular-nums; padding: .4rem;
 }
+/* Notenblatt (helles Papier, damit Notenköpfe klar erkennbar sind) */
+.music { background: #f4effc; color: #1c1230; border-radius: 10px; }
+.music .staff line { stroke: #6b5a8e; stroke-width: 1.3; }
+.music .hole { fill: #f4effc; }
+.music .timesig text { font: 700 30px Georgia, "Times New Roman", serif; fill: currentColor; }
+.music .gap { fill: rgba(232, 87, 126, .12); stroke: var(--pink); stroke-width: 2; stroke-dasharray: 5 4; }
+.music .gap-q { font: 800 24px system-ui, sans-serif; fill: var(--pink); }
+.music .barline { stroke: #1c1230; stroke-width: 1.5; }
+.music .barline.thick { stroke-width: 4; }
+.music .eq { font: 700 22px system-ui, sans-serif; fill: currentColor; }
+
 /* Themenauswahl über den Varianten */
 .groups { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-bottom: .4rem; }
 .groups .tabs { justify-content: center; margin: 0; }
@@ -185,6 +196,8 @@ button.tile:hover, button.tile:focus-visible { transform: translateY(-3px); bord
 .choices { display: grid; gap: .6rem; width: 100%; max-width: 30rem; grid-template-columns: repeat(2, 1fr); }
 .choices.n3 { grid-template-columns: repeat(3, 1fr); }
 .choices.n4 { grid-template-columns: repeat(2, 1fr); }
+.choices.many { grid-template-columns: repeat(4, 1fr); max-width: 34rem; }
+.choices.many .choice { padding-left: .8rem; font-size: 1.05rem; }
 .choice {
   position: relative; min-height: 3.2rem; padding: .6rem .8rem .6rem 2rem;
   background: var(--key); color: var(--text); border: 2px solid var(--border); border-radius: 10px;

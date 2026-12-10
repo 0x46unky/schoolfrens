@@ -96,7 +96,7 @@ const Quiz = {
         type: 'button', class: 'choice', 'data-value': String(c.value),
         onclick: () => submit(c.value, choiceBtns[i]),
       }, list.length <= 9 ? el('span', { class: 'choice-key', text: String(i + 1) }) : null, c.label));
-      area.replaceChildren(el('div', { class: `choices n${Math.min(list.length, 4)}` }, choiceBtns));
+      area.replaceChildren(el('div', { class: `choices n${Math.min(list.length, 4)}${list.length >= 6 ? ' many' : ''}` }, choiceBtns));
     }
 
     function onKey(e) {

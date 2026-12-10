@@ -23,7 +23,11 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
 - **Englisch › Vokabeln**: 162 Wörter in 9 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
 - **Englisch › Unregelmäßige Verben**: simple past wählen und schreiben, Grundform finden, past participle.
 - **Englisch › Grammatik**: to be, have got, simple present, do/does und don't/doesn't.
-- Weitere Übungen sind in Arbeit (siehe Plan).
+- **Musik › Noten lesen**: Notennamen im Violinschlüssel, auch mit Hilfslinien; die Note erklingt nach der Antwort.
+- **Musik › Intervalle**: höher oder tiefer, Schritt oder Sprung, Intervalle im Notenbild lesen und hören.
+- **Musik › Notenwerte & Rhythmus**: Notenwerte erkennen und umrechnen, 4/4-Takte ergänzen.
+
+Ideen für weitere Übungen: siehe Plan.
 
 ## Datenschutz
 Für Spieler werden nur Name und Übungsergebnisse (Punkte je Fach) gespeichert (Supabase, Frankfurt).

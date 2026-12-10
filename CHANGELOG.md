@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v5** | Musik › Noten lesen (Violinschlüssel, mit Hilfslinien), Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören), Notenwerte & Rhythmus (erkennen, rechnen, 4/4-Takte ergänzen); Noten als SVG, Töne per WebAudio | – |
 | **v4** | Englisch › Vokabeln (162 Wörter in 9 Themen; Auswahl in beide Richtungen, Hören mit Sprachausgabe, Schreiben), Unregelmäßige Verben (simple past, Grundform, past participle), Grammatik (to be, have got, simple present, do/does) | – |
 | **v3** | Mathe › Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) und Größen umrechnen (Länge, Gewicht, Zeit, Geld); Aufgabenrunde kann jetzt auch Auswahl, Texteingabe, Bilder und Töne | – |
 | **v2** | Mathe › Kopfrechnen: Plus/Minus bis 1000, Mal/Geteilt, Zehner & Hunderter, Rechenregeln (Punkt vor Strich, Klammern), gemischt | – |

@@ -37,8 +37,8 @@ const SF = {
       programs: [
         { id: 'noten', icon: '🎼', title: { de: 'Noten lesen', en: 'Reading notes' },
           desc: { de: 'Noten im Violinschlüssel benennen', en: 'Name notes in the treble clef' } },
-        { id: 'intervalle', icon: '👂', title: { de: 'Intervalle hören', en: 'Hearing intervals' },
-          desc: { de: 'Abstände zwischen zwei Tönen erkennen', en: 'Recognise the distance between two notes' } },
+        { id: 'intervalle', icon: '👂', title: { de: 'Intervalle', en: 'Intervals' },
+          desc: { de: 'Abstände zwischen Tönen hören und lesen', en: 'Hear and read the distance between notes' } },
         { id: 'notenwerte', icon: '🥁', title: { de: 'Notenwerte & Rhythmus', en: 'Note values & rhythm' },
           desc: { de: 'Ganze, Halbe, Viertel – Takte füllen', en: 'Whole, half, quarter – fill the bar' } },
       ],

@@ -33,7 +33,7 @@ Farbschema wie Snekfrens.
 |---|---|
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) |
 | 💬 Englisch | ✅ Vokabeln (9 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does) |
-| 🎵 Musik | ⬜ Noten lesen · ⬜ Intervalle hören · ⬜ Notenwerte & Rhythmus |
+| 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) |
 
 ## Phasen
 ### Phase 1 – Gerüst ✅
@@ -52,7 +52,13 @@ Farbschema wie Snekfrens.
 - ✅ Mathe › Kopfrechnen
 - ✅ Mathe › Größen umrechnen, Große Zahlen
 - ✅ Englisch › Vokabeln, Unregelmäßige Verben, Grammatik
-- ⬜ Musik › Noten lesen (Notenzeile per SVG), Töne per WebAudio, Intervalle
+- ✅ Musik › Noten lesen, Intervalle, Notenwerte & Rhythmus (Noten als SVG, Töne per WebAudio)
+
+### Phase 4 – Ideen
+- ⬜ Fehler einer Runde gezielt wiederholen („Fehler üben“)
+- ⬜ Mehr Vokabelthemen bzw. Listen passend zum Schulbuch
+- ⬜ Musik: Bassschlüssel, Vorzeichen, Rhythmus nachklopfen
+- ⬜ Mathe: Geometrie (Winkel, Flächen), schriftliches Rechnen
 
 ## Offene Fragen
 - Vokabellisten passend zu einem bestimmten Schulbuch (z. B. Lehrwerk der Schule)?
@@ -71,6 +77,7 @@ js/subjects.js             Verzeichnis: Fächer und Übungen, SF.register
 js/router.js               Hash-Router
 js/quiz.js                 Baustein Aufgabenrunde und Quiz.register (Varianten, Themen)
 js/speech.js               Englische Sprachausgabe (Sprachsynthese des Browsers)
+js/music.js                Noten als SVG (eigener Violinschlüssel), Töne per WebAudio
 js/data/*.js               Wortlisten u. a.
 js/programs/*.js           Eine Übung je Datei
 js/app.js                  Start, Ansichten, Punkte, Spieler, Bestenliste
