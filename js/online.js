@@ -3,7 +3,7 @@ const Online = (() => {
   const API = `https://${SUPABASE_PROJECT}.supabase.co/rest/v1/rpc/`;
   const PLAYER_KEY = 'school.player';
   // gleicher Spieler wie in den anderen frens-Spielen (gleiche Adresse)
-  const SHARED_PLAYER_KEYS = ['fren.player', 'ratne.player', 'snek.player', 'curve.player', 'space.player'];
+  const SHARED_PLAYER_KEYS = ['fren.player', 'ratne.player', 'snek.player', 'curve.player', 'space.player', 'fren3d.player', 'tank.player'];
   const PENDING_KEY = 'school.pending';
   const RETRY_DELAY = 5500;                // Server erlaubt eine Runde alle 5 Sekunden
 

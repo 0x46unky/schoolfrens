@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v12** | Spieler aus Blockfrens3D und Tankfrens werden übernommen | – |
 | **v11** | Mathe › Teiler & Primzahlen (Kernlehrplan UV 6.1, Klasse 6): Teilbarkeitsregeln, Teiler, Primzahlen, Primfaktorzerlegung | – |
 | **v10** | Musik › Dur, Moll & Takt (Kernlehrplan Erprobungsstufe): Dur/Moll und Konsonanz/Dissonanz hören, gerader/ungerader Takt, Taktart erkennen | – |
 | **v9** | Mathe › Umfang & Fläche (Kernlehrplan UV 5.6/5.7): Rechteck und Quadrat, rückwärts rechnen, zusammengesetzte Figuren, Flächeneinheiten | – |
