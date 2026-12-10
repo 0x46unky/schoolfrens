@@ -25,9 +25,9 @@ const SF = {
         { id: 'vokabeln', icon: '📖', title: { de: 'Vokabeln', en: 'Vocabulary' },
           desc: { de: 'Wörter lernen und abfragen', en: 'Learn and test words' } },
         { id: 'verben', icon: '🔁', title: { de: 'Unregelmäßige Verben', en: 'Irregular verbs' },
-          desc: { de: 'go – went – gone', en: 'go – went – gone' } },
+          desc: { de: 'go – went – gone (Stoff ab Klasse 6)', en: 'go – went – gone (from year 6)' } },
         { id: 'grammatik', icon: '✏️', title: { de: 'Grammatik', en: 'Grammar' },
-          desc: { de: 'to be, have got, simple present', en: 'to be, have got, simple present' } },
+          desc: { de: 'to be, simple present, present progressive, my/your, Tom’s', en: 'to be, simple present, present progressive, my/your, Tom’s' } },
       ],
     },
     {

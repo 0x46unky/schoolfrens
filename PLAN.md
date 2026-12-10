@@ -32,8 +32,29 @@ Farbschema wie Snekfrens.
 | Fach | Unterprogramme |
 |---|---|
 | 🔢 Mathe | ✅ Einmaleins (klein, groß, geteilt, Quadratzahlen, gemischt) · ✅ Kopfrechnen (Plus/Minus, Mal/Geteilt, Zehner & Hunderter, Rechenregeln, gemischt) · ✅ Große Zahlen (Stellenwerte, Zusammensetzen, Runden, Vorgänger/Nachfolger) · ✅ Größen umrechnen (Länge, Gewicht, Zeit, Geld) |
-| 💬 Englisch | ✅ Vokabeln (9 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does) |
+| 💬 Englisch | ✅ Vokabeln (11 Themen, Auswahl, Hören, Schreiben) · ✅ Unregelmäßige Verben (Klasse 6: simple past, Grundform, past participle) · ✅ Grammatik (to be, have got, simple present, do/does, present progressive, my/your und s-genitive) |
 | 🎵 Musik | ✅ Noten lesen (Violinschlüssel, Hilfslinien) · ✅ Intervalle (höher/tiefer, Schritt/Sprung, lesen, hören) · ✅ Notenwerte & Rhythmus (erkennen, rechnen, Takte ergänzen) |
+
+## Abgleich mit dem Kernlehrplan NRW, Gymnasium G9 (Stand 10.12.2026)
+Die Kernlehrpläne beschreiben Kompetenzen **bis zum Ende der Erprobungsstufe (Klasse 6)**, nicht je
+Klasse. Was in Klasse 5 und was in 6 kommt, legt jede Schule selbst fest; als Anhalt dienen das offizielle
+Beispiel für einen schulinternen Lehrplan (Mathe, Musik) und der Lehrplan einer NRW-Schule mit dem
+Lehrwerk „Access“ (Englisch).
+
+Quellen:
+- [Kernlehrplan Mathematik Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_klp_3401_2019_06_23_0.pdf), Abschnitt 2.3
+- [Beispiel schulinterner Lehrplan Mathematik (2020)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_m_silp_2020_01_31.docx), UV 5.1–6.10
+- [Kernlehrplan Englisch Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_e_klp_3417_2019_06_23.pdf), Abschnitt 2.2
+- [Schulinternes Curriculum Englisch, Irmgardis-Gymnasium Köln (Access)](https://schule.erzbistum-koeln.de/export/sites/schule/irmgardis-gymnasium-koeln/.content/.galleries/Fachbereiche/Englisch/Englisch_Homepageversion_G9_2_9_22.pdf)
+- [Kernlehrplan Musik Gymnasium SI (2019)](https://lehrplannavigator.nrw.de/system/files/media/document/file/g9_mu_klp_3406_2019_06_23_0.pdf), Abschnitt 2.2
+
+| Fach | Passt | Eher Klasse 6 | Fehlt noch (Klasse 5/6) |
+|---|---|---|---|
+| Mathe | Große Zahlen (UV 5.2: Stellenwerttafel, Runden), Größen (UV 5.2/5.3: Länge, Geld, Masse, Zeit), Kopfrechnen und Rechengesetze/„Vorfahrtsregeln“ (UV 5.3/5.4) | Quadratzahlen/Potenzen (UV 6.1); Kommazahlen erst „angebahnt“ (UV 6.4) | Brüche: Anteil, Bruchteil, Ganzes (UV 5.9); Umfang und Flächeninhalt (UV 5.6); Daten, Strichlisten, Diagramme (UV 5.1); Teilbarkeit, Primzahlen (UV 6.1) |
+| Englisch | Vokabelthemen (Familie, Schule, Essen, Haus, Hobbys, Sport); to be, simple present | simple past, unregelmäßige Verben, present perfect (Klasse 6 in Access) | present progressive, possessive determiners, s-genitive (Klasse 5); Wochentage, Monate, Uhrzeit, Zahlen, Tagesablauf |
+| Musik | Stammtöne im Violinschlüssel, Tondauern, Tonwiederholung/Tonschritt/Tonsprung, Intervalle der Stammtöne, Takt | – | Vorzeichen; Dynamik (pp–ff, crescendo), Tempo (ritardando, accelerando), Artikulation (legato, staccato); gerader/ungerader Takt, Auftakt; Dur/Moll, Pentatonik; Konsonanz/Dissonanz; Instrumente |
+
+„have got“ nennt der Kernlehrplan nicht ausdrücklich; ob es geübt wird, hängt vom Lehrwerk ab.
 
 ## Phasen
 ### Phase 1 – Gerüst ✅
@@ -54,11 +75,18 @@ Farbschema wie Snekfrens.
 - ✅ Englisch › Vokabeln, Unregelmäßige Verben, Grammatik
 - ✅ Musik › Noten lesen, Intervalle, Notenwerte & Rhythmus (Noten als SVG, Töne per WebAudio)
 
-### Phase 4 – Ideen
+### Phase 4 – Lücken zum Kernlehrplan schließen (nach Priorität)
+- ⬜ Mathe › Brüche: Anteil, Bruchteil, Ganzes (UV 5.9)
+- ⬜ Musik › Fachbegriffe: Dynamik, Tempo, Artikulation; Vorzeichen
+- ⬜ Mathe › Umfang und Flächeninhalt von Rechteck und Quadrat (UV 5.6)
+- ⬜ Musik › Dur oder Moll hören, gerader oder ungerader Takt
+- ⬜ Mathe › Teilbarkeit und Primzahlen (UV 6.1)
+
+### Phase 5 – Ideen
 - ⬜ Fehler einer Runde gezielt wiederholen („Fehler üben“)
 - ⬜ Mehr Vokabelthemen bzw. Listen passend zum Schulbuch
 - ⬜ Musik: Bassschlüssel, Vorzeichen, Rhythmus nachklopfen
-- ⬜ Mathe: Geometrie (Winkel, Flächen), schriftliches Rechnen
+- ⬜ Mathe: Winkel, schriftliches Rechnen
 
 ## Offene Fragen
 - Vokabellisten passend zu einem bestimmten Schulbuch (z. B. Lehrwerk der Schule)?

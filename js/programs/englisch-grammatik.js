@@ -55,6 +55,48 @@
     return { text: `${s} ${BLANK} ${act}.`, slot: BLANK, answer: third ? "doesn't" : "don't", choices: ["don't", "doesn't"], key: `n${s}${act}` };
   }
 
+  // present progressive oder simple present – Signalwörter entscheiden
+  const ING = [
+    ['play', 'plays', 'playing', 'football'], ['read', 'reads', 'reading', 'a comic'], ['swim', 'swims', 'swimming', 'in the lake'],
+    ['ride', 'rides', 'riding', 'a bike'], ['watch', 'watches', 'watching', 'TV'], ['eat', 'eats', 'eating', 'an apple'],
+    ['write', 'writes', 'writing', 'an email'], ['dance', 'dances', 'dancing', 'in the kitchen'], ['run', 'runs', 'running', 'in the park'],
+    ['help', 'helps', 'helping', 'Mum'], ['sing', 'sings', 'singing', 'a song'],
+  ];
+  function progressive() {
+    const [s, p] = subject(x => x[0] !== 'It');
+    const [base, third, ing, obj] = pick(ING);
+    const be = p === 'i' ? 'am' : p === '3' ? 'is' : 'are';
+    const now = Math.random() < 0.55;
+    const simple = p === '3' ? third : base;
+    const answer = now ? `${be} ${ing}` : simple;
+    const sentence = now
+      ? pick([`Look! ${s} ${BLANK} ${obj}.`, `${s} ${BLANK} ${obj} at the moment.`, `${s} ${BLANK} ${obj} now.`])
+      : pick([`${s} ${BLANK} ${obj} every day.`, `${s} often ${BLANK} ${obj}.`, `${s} ${BLANK} ${obj} on Mondays.`]);
+    const wrongBe = p === '3' ? 'are' : 'is';
+    const choices = shuffle([...new Set([answer, now ? simple : `${be} ${ing}`, `${wrongBe} ${ing}`, p === '3' ? base : third])]);
+    return { text: sentence, slot: BLANK, answer, choices, key: sentence };
+  }
+
+  // my/your/his/her/its/our/their und s-genitive (Tom's)
+  const POSS = { I: 'my', You: 'your', He: 'his', She: 'her', We: 'our', They: 'their' };
+  const THINGS = ['bike', 'bag', 'dog', 'cat', 'pencil case', 'school bag', 'football'];
+  function possessive() {
+    if (Math.random() < 0.5) {
+      const [pro, det] = pick(Object.entries(POSS));
+      const thing = pick(THINGS);
+      const has = pro === 'He' || pro === 'She' ? 'has' : 'have';
+      const others = UI.sample(Object.values(POSS).filter(d => d !== det), 3);
+      // eindeutig: „She has a dog. It's ___ dog.“
+      return { text: `${pro} ${has} a ${thing}. It's ${BLANK} ${thing}.`, slot: BLANK, answer: det, choices: shuffle([det, ...others]), key: pro + thing };
+    }
+    const [owner, plural] = pick([['Tom', false], ['Emma', false], ['my sister', false], ['the teacher', false], ['my parents', true], ['the girls', true]]);
+    const thing = pick(THINGS);
+    const right = plural ? `${owner}'` : `${owner}'s`;
+    const wrong = plural ? [`${owner}'s`, `${owner}s`] : [`${owner}s`, `${owner}s'`];
+    const de = { Tom: 'Toms', Emma: 'Emmas', 'my sister': 'meiner Schwester', 'the teacher': 'des Lehrers', 'my parents': 'meiner Eltern', 'the girls': 'der Mädchen' }[owner];
+    return { text: `This is ${BLANK} ${thing}. (${de})`, slot: BLANK, answer: right, choices: shuffle([right, ...wrong]), key: owner + thing };
+  }
+
   Quiz.register('englisch', 'grammatik', {
     round: 10,
     speedBonus: { ms: 6000, points: 5 },
@@ -64,13 +106,19 @@
         desc: { de: 'am, is oder are?', en: 'am, is or are?' } },
       { id: 'havegot', icon: '🎒', points: 10, next: haveGot,
         title: { de: 'have got', en: 'have got' },
-        desc: { de: 'have got oder has got?', en: 'have got or has got?' } },
+        desc: { de: 'have got oder has got? (je nach Schulbuch)', en: 'have got or has got? (depends on your textbook)' } },
       { id: 'present', icon: '⏰', points: 15, next: present,
         title: { de: 'Simple present', en: 'Simple present' },
         desc: { de: 'He, she, it – das s muss mit!', en: 'He, she, it – don’t forget the s!' } },
       { id: 'dodoes', icon: '❓', points: 15, next: doDoes,
         title: { de: "do/does, don't/doesn't", en: "do/does, don't/doesn't" },
         desc: { de: 'Fragen und Verneinungen', en: 'Questions and negatives' } },
+      { id: 'progressive', icon: '👀', points: 15, next: progressive,
+        title: { de: 'Present progressive', en: 'Present progressive' },
+        desc: { de: 'Look! He is playing … oder every day?', en: 'Look! He is playing … or every day?' } },
+      { id: 'possessive', icon: '🏷️', points: 15, next: possessive,
+        title: { de: 'my, your … und Tom’s', en: 'my, your … and Tom’s' },
+        desc: { de: 'Besitz ausdrücken', en: 'Showing who owns something' } },
       { id: 'mix', icon: '🎲', mix: true,
         title: { de: 'Gemischt', en: 'Mixed' },
         desc: { de: 'Alles durcheinander', en: 'Everything mixed' } },

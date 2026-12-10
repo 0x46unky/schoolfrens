@@ -1,6 +1,6 @@
 # Schoolfrens
 
-Lernprogramme für die 5. Klasse im Browser: Mathe, Englisch und Musik, jeweils mit mehreren kleinen
+Lernprogramme für die 5. Klasse (ausgerichtet am Kernlehrplan NRW, Gymnasium G9) im Browser: Mathe, Englisch und Musik, jeweils mit mehreren kleinen
 Übungen. Jede richtige Antwort bringt Punkte, die sich je Fach immer weiter sammeln. Deutsch/Englisch,
 gemeinsame Bestenliste, Spieler-Code wie bei Ratne, Blockfrens, Snekfrens, Curvefrens und Spacefrens.
 
@@ -20,9 +20,9 @@ Im Projektordner: `python -m http.server 8000` und http://localhost:8000 öffnen
   (Punkt vor Strich, Klammern), gemischt.
 - **Mathe › Große Zahlen**: Stellenwerte, Zahlen zusammensetzen, Runden, Vorgänger/Nachfolger.
 - **Mathe › Größen umrechnen**: Länge, Gewicht, Zeit, Geld.
-- **Englisch › Vokabeln**: 162 Wörter in 9 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
-- **Englisch › Unregelmäßige Verben**: simple past wählen und schreiben, Grundform finden, past participle.
-- **Englisch › Grammatik**: to be, have got, simple present, do/does und don't/doesn't.
+- **Englisch › Vokabeln**: 217 Wörter in 11 Themen – Auswahl in beide Richtungen, Hören (Sprachausgabe des Browsers), Schreiben.
+- **Englisch › Unregelmäßige Verben** (Stoff ab Klasse 6): simple past wählen und schreiben, Grundform finden, past participle.
+- **Englisch › Grammatik**: to be, have got, simple present, do/does und don't/doesn't, present progressive, my/your und s-genitive.
 - **Musik › Noten lesen**: Notennamen im Violinschlüssel, auch mit Hilfslinien; die Note erklingt nach der Antwort.
 - **Musik › Intervalle**: höher oder tiefer, Schritt oder Sprung, Intervalle im Notenbild lesen und hören.
 - **Musik › Notenwerte & Rhythmus**: Notenwerte erkennen und umrechnen, 4/4-Takte ergänzen.

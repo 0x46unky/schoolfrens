@@ -73,6 +73,28 @@ const VOCAB = {
       'Sunday = Sonntag', 'week = die Woche|Woche', 'weekend = das Wochenende|Wochenende', 'today = heute', 'tomorrow = morgen', 'yesterday = gestern',
       'morning = der Morgen|Morgen|Vormittag', 'afternoon = der Nachmittag|Nachmittag', 'evening = der Abend|Abend', 'night = die Nacht|Nacht',
       'birthday = der Geburtstag|Geburtstag', 'month = der Monat|Monat', 'year = das Jahr|Jahr', 'clock = die Uhr|Uhr',
+      'January = Januar', 'February = Februar', 'March = März', 'April = April', 'May = Mai', 'June = Juni', 'July = Juli',
+      'August = August', 'September = September', 'October = Oktober', 'November = November', 'December = Dezember',
+      'o\'clock = Uhr (volle Stunde)|Uhr', 'half past = halb (nach)|halb', 'quarter past = Viertel nach', 'quarter to = Viertel vor',
+    ],
+  },
+  numbers: {
+    title: { de: 'Zahlen', en: 'Numbers' },
+    words: [
+      'one = eins', 'two = zwei', 'three = drei', 'four = vier', 'five = fünf', 'six = sechs', 'seven = sieben', 'eight = acht',
+      'nine = neun', 'ten = zehn', 'eleven = elf', 'twelve = zwölf', 'thirteen = dreizehn', 'fifteen = fünfzehn', 'twenty = zwanzig',
+      'thirty = dreißig', 'forty = vierzig', 'fifty = fünfzig', 'a hundred|one hundred = hundert|einhundert', 'first = erste|erster|erstes',
+      'second = zweite|zweiter|zweites', 'third = dritte|dritter|drittes',
+    ],
+  },
+  routine: {
+    title: { de: 'Tagesablauf', en: 'Daily routine' },
+    words: [
+      'to get up = aufstehen', 'to wake up = aufwachen', 'to have a shower = duschen', 'to brush your teeth = die Zähne putzen|Zähne putzen',
+      'to get dressed = sich anziehen|anziehen', 'to have breakfast = frühstücken', 'to go to school = zur Schule gehen',
+      'to have lunch = zu Mittag essen', 'to do homework = Hausaufgaben machen', 'to meet friends = Freunde treffen',
+      'to have dinner = zu Abend essen', 'to go to bed = ins Bett gehen|schlafen gehen', 'always = immer', 'usually = normalerweise|meistens',
+      'often = oft', 'sometimes = manchmal', 'never = nie|niemals',
     ],
   },
   hobbies: {
